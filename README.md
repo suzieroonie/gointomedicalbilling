@@ -7,6 +7,7 @@ The website for gointomedicalbilling.com, built with Astro.
 | To change | Edit |
 |---|---|
 | Launch switch, author name, ESYOH IDs | `src/config.ts` |
+| Clicky visitor stats ID | `clickyId` in `src/config.ts` |
 | Any guide, job, exam, path or "get hired" page | the Markdown file in `src/content/` |
 | Colors and fonts | the top of `src/styles/global.css` |
 | The menu | `src/components/Header.astro` |

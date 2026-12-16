@@ -36,5 +36,6 @@ const canonical = new URL(Astro.url.pathname, site.url);
   <Header />
   <main id="main"><slot /></main>
   <Footer />
+  {import.meta.env.PROD && site.clickyId && <script is:inline async data-id={site.clickyId} src="https://static.getclicky.com/js"></script>}
 </body>
 </html>

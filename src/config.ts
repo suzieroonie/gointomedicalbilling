@@ -14,6 +14,8 @@ export const site = {
   // The seven-day email course on the homepage. Turn on once an email service is connected.
   emailCourse: false,
   updated: 'December 16, 2026',
+  // Clicky visitor stats (clicky.com). Blank turns tracking off.
+  clickyId: '101516375',
 };
 
 // ESYOH. Until the site is approved, leave `live` false and the IDs blank.
