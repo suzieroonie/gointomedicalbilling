@@ -47,7 +47,7 @@ button,input,select{font:inherit;color:inherit}
 .prose h2{font-size:clamp(27px,3vw,36px);margin-top:1.7em;scroll-margin-top:90px}.prose>h2:first-child{margin-top:0}
 .prose h3{font-size:22px;margin-top:1.5em}
 .prose ul,.prose ol{padding-left:1.3em}.prose li+li{margin-top:.5em}.prose li::marker{color:var(--red);font-weight:700}
-.prose blockquote{margin-inline:0;background:var(--gold);border-radius:16px;padding:20px 24px}.prose blockquote p+p{margin-top:.7em}
+.prose blockquote{margin-inline:0;background:var(--gold);border-radius:16px;padding:20px 24px}.prose blockquote p+p{margin-top:.7em}.prose blockquote a,.gold a:not(.btn){color:var(--ink);font-weight:700}
 .tw{overflow-x:auto;max-width:100%}
 table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.4}
 th{text-align:left;font:650 16px/1.25 var(--head);padding:10px 14px 10px 0;border-bottom:2.5px solid var(--red);vertical-align:bottom}

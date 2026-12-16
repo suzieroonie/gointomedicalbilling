@@ -15,7 +15,7 @@ const related = d.related.map((u: string) => pages.find((p) => p.url === u)).fil
 const bread = [['Home', '/'], ...crumbs.map(([t, u]: any) => [t, u ?? Astro.url.pathname])];
 const schema = [
   { '@type': 'BreadcrumbList', itemListElement: bread.map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: site.url + u })) },
-  { '@type': 'Article', headline: d.h1, description: d.description, dateModified: '2026-12-16', mainEntityOfPage: site.url + Astro.url.pathname, author: site.author ? { '@type': 'Person', '@id': site.url + '/about/#editor', name: site.author, url: site.url + '/about/#editor' } : { '@type': 'Organization', name: site.name }, publisher: { '@type': 'Organization', name: site.name } },
+  { '@type': 'Article', headline: d.h1, description: d.description, datePublished: '2026-12-16', dateModified: '2026-12-16', mainEntityOfPage: site.url + Astro.url.pathname, author: site.author ? { '@type': 'Person', '@id': site.url + '/about/#editor', name: site.author, url: site.url + '/about/#editor' } : { '@type': 'Organization', name: site.name }, publisher: { '@type': 'Organization', name: site.name } },
 ];
 const payRow = d.pay === 'biller' ? { name: 'Billing clerks, U.S.', lo: us.b10, mid: us.biller, hi: us.b90, kind: 'biller' } : { name: 'Medical coders, U.S.', lo: us.c10, mid: us.coder, hi: us.c90, kind: 'coder' };
 ---
