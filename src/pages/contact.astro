@@ -1,8 +1,56 @@
 ---
-import Plain from '../layouts/Plain.astro'; import { site } from '../config';
+import Base from '../layouts/Base.astro'; import Top from '../components/Top.astro';
 ---
-<Plain crumb="Contact" title="Contact Go Into Medical Billing" description="How to report a mistake, ask a question or suggest a topic." h1="Get in touch" lead="Tell us about a mistake, ask a question or suggest something we should cover.">
-  {site.email ? <p>Email <a href={`mailto:${site.email}`}>{site.email}</a>. We read everything.</p> : <p>We're setting up our inbox and will post the address here shortly.</p>}
-  <h2>Please don't send us</h2><ul><li>Medical records or bills with names on them</li><li>Social Security numbers, bank details or FAFSA passwords</li></ul>
-  <h2>If you're contacting a school</h2><p>We're not a school and we can't see your application. For classes, aid or enrollment, contact the school directly.</p>
-</Plain>
+<Base title="Contact Go Into Medical Billing" description="How to report a mistake, ask a question or suggest a topic.">
+  <Top crumbs={[['Contact']]} h1="Get in touch" lead="Tell us about a mistake, ask a question or suggest something we should cover." />
+  <div class="band"><div class="in cols">
+    <div>
+      <form id="cf" novalidate>
+        <div class="two"><label class="field">Your name<input name="name" autocomplete="name" maxlength="100" required /></label>
+          <label class="field">Your email<input name="email" type="email" autocomplete="email" maxlength="200" required /></label></div>
+        <label class="field">What's it about?<select name="topic"><option>A question</option><option>A mistake on the site</option><option>A topic to cover</option><option>Schools and advertising</option><option>Something else</option></select></label>
+        <label class="field">Your message<textarea name="message" rows="7" maxlength="5000" required></textarea></label>
+        <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off" /></label></div>
+        <p class="err" id="cf-err" role="alert" hidden></p>
+        <button class="btn">Send message</button>
+        <p class="small">We only use your details to answer you. See our <a href="/privacy/">privacy page</a>.</p>
+        <noscript><p>This form needs JavaScript turned on in your browser.</p></noscript>
+      </form>
+      <div class="done" id="cf-ok" role="status" tabindex="-1" hidden><h2>Thank you for your submission, we will get back to you in 1-2 business days.</h2></div>
+      <div class="done" id="cf-wait" hidden><h2>Our contact form is almost ready.</h2><p>Please check back shortly.</p></div>
+    </div>
+    <div class="prose"><h2>Please don't send us</h2><ul><li>Medical records or bills with names on them</li><li>Social Security numbers, bank details or FAFSA passwords</li></ul>
+      <h2>If you're contacting a school</h2><p>We're not a school and we can't see your application. For classes, aid or enrollment, contact the school directly.</p></div>
+  </div></div>
+</Base>
+<style>
+  .cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px 72px;align-items:start}
+  form{display:grid;gap:18px}.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  textarea{width:100%;border:2px solid var(--ink);border-radius:12px;background:#fff;padding:12px 14px;font:400 17px/1.5 var(--body);color:inherit;resize:vertical}
+  .btn{justify-self:start}.btn:disabled{opacity:.6;cursor:wait}
+  .err{background:var(--pink);border-radius:10px;padding:12px 16px;font-weight:700}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .done{background:var(--gold);border-radius:18px;padding:clamp(24px,3.4vw,40px)}.done:focus{outline:0}.done h2{font-size:clamp(25px,2.8vw,34px);line-height:1.2}.done p{margin-top:10px}
+  .prose h2{font-size:25px}
+  @media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}@media(max-width:520px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script>
+  const $ = (i: string) => document.getElementById(i)!, f = $('cf') as HTMLFormElement, err = $('cf-err'), t0 = Date.now();
+  const fail = (m: string, el?: HTMLElement) => { err.textContent = m; err.hidden = false; el?.focus(); };
+  fetch('/api/contact').then((r) => r.json()).then((r) => { if (!r.ready) { f.hidden = true; $('cf-wait').hidden = false; } }).catch(() => {});
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault(); err.hidden = true;
+    const el = (n: string) => f.elements.namedItem(n) as HTMLInputElement, b = f.querySelector('button')!;
+    if (!el('name').value.trim()) return fail('Please add your name.', el('name'));
+    if (!el('email').value.trim() || !el('email').checkValidity()) return fail('Please check your email address so we can reply.', el('email'));
+    if (el('message').value.trim().length < 10) return fail('Please write a little more so we can help.', el('message'));
+    b.disabled = true; b.textContent = 'Sending…';
+    try {
+      const r = await fetch('/api/contact', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...Object.fromEntries(new FormData(f)), seconds: (Date.now() - t0) / 1000 }) });
+      if (r.ok) { f.hidden = true; $('cf-ok').hidden = false; $('cf-ok').focus(); return; }
+      const code = (await r.json().catch(() => ({}))).error;
+      fail(code === 'limit' ? "You've sent a few messages already. Please wait a minute and try again." : code === 'fields' ? 'Please check your name, email and message.' : "Your message didn't go through. It's still here, so please try again in a few minutes.");
+    } catch { fail("We couldn't reach the site. Check your connection and try again. Your message is still here."); }
+    b.disabled = false; b.textContent = 'Send message';
+  });
+</script>

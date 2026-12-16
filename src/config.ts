@@ -8,8 +8,6 @@ export const site = {
   name: 'Go Into Medical Billing',
   url: 'https://gointomedicalbilling.com',
   launched,
-  // Where the contact page sends people. Leave blank to hide the address.
-  email: '',
   // Shown as a byline on guides once filled in. Use real people only.
   author: 'Jill Caren',
   reviewer: '',

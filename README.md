@@ -6,7 +6,7 @@ The website for gointomedicalbilling.com, built with Astro.
 
 | To change | Edit |
 |---|---|
-| Launch switch, contact email, author name, ESYOH IDs | `src/config.ts` |
+| Launch switch, author name, ESYOH IDs | `src/config.ts` |
 | Any guide, job, exam, path or "get hired" page | the Markdown file in `src/content/` |
 | Colors and fonts | the top of `src/styles/global.css` |
 | The menu | `src/components/Header.astro` |
@@ -19,8 +19,11 @@ The site launched December 16, 2026. Setting `launched` to `false` hides it from
 
 ## Still to do
 
-1. Add a contact email in `src/config.ts`.
-2. Once ESYOH approves the site, add the IDs and set `live` to `true`.
+1. Once ESYOH approves the site, add the IDs and set `live` to `true`.
+
+## Contact form
+
+`worker/index.js` emails each message using Cloudflare Email Service. The address it sends to is a secret named `CONTACT_TO`, set in the Cloudflare dashboard under the Worker's settings. It isn't in this repo because the repo is public. The address must be verified under Email Routing, Destination Addresses.
 
 ## Run it on your computer
 
