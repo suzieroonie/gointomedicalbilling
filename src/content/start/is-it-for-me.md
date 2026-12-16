@@ -14,7 +14,7 @@ faqs:
 sources:
   - {"t": "U.S. Bureau of Labor Statistics, Medical Records Specialists", "u": "https://www.bls.gov/ooh/healthcare/medical-records-and-health-information-technicians.htm"}
 related:
-  - "/try-the-job/"
+  - "/test-your-skills/"
   - "/find-my-path/"
   - "/guides/is-it-hard/"
   - "/guides/will-ai-replace-medical-billers/"
@@ -47,7 +47,7 @@ You don't need to be good at science before you start. Medical terms are learned
 
 ## Three ways to find out cheaply
 
-1. [Work three practice claims](/try-the-job/) on this site. It takes a few minutes.
+1. [Work three practice claims](/test-your-skills/) on this site. It takes a few minutes.
 2. Call a local clinic and ask whether you could talk to their biller for 15 minutes.
 3. Borrow a medical terminology book from the library and read two chapters. If you're curious by the end, that's a good sign.
 

@@ -9,9 +9,9 @@ const jobs = [['Patient registration clerk','Check people in and get their insur
 ---
 <section id="exams" class="band">
   <div class="in two">
-    <div><h2>Start with one of these four exams.</h2><p class="lead">No state requires a license. Employers look for one of these instead, and you only need one.</p>
+    <div><h2>Four medical billing and coding certifications for beginners</h2><p class="lead">No state requires a license. Employers look for one of these instead, and you only need one.</p>
       <ul class="ex">{exams.map(([c,n,o,d,b]) => <li><b><a href={`/certifications/${c.toLowerCase()}/`}>{c}</a></b><div><h3>{n}</h3><p>{d}</p><p class="b"><span>Pick it if:</span> {b}. Run by {o}.</p></div></li>)}</ul><p class="acts"><a class="btn ghost" href="/certifications/">Compare all ten exams</a></p></div>
-    <div id="hired" class="jobs"><h2>Search these job titles first.</h2><p>"Medical biller" ads often ask for experience. These six are easier ways through the door.</p>
+    <div id="hired" class="jobs"><h2>No experience? Search these job titles first.</h2><p>"Medical biller" ads often ask for experience. These six are easier ways through the door.</p>
       <dl>{jobs.map(([t,d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl><p class="acts"><a class="btn" href="/get-hired/no-experience/">How to get the first job</a></p></div>
   </div>
 </section>

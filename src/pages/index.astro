@@ -8,13 +8,19 @@ import Pay from '../components/Pay.astro';
 import Schools from '../components/Schools.astro';
 import Exams from '../components/Exams.astro';
 import Starter from '../components/Starter.astro';
+import { site } from '../config';
+const schema = [
+  { '@type': 'WebSite', '@id': site.url + '/#website', name: site.name, url: site.url + '/' },
+  { '@type': 'Organization', '@id': site.url + '/#organization', name: site.name, url: site.url + '/', logo: site.url + '/logo.svg' },
+];
 ---
-<Base title="How to Get Into Medical Billing and Coding | Go Into Medical Billing" description="New to medical billing? Try the job for yourself, then compare training paths, pay in your state, schools and beginner exams.">
+<Base title="How to Get Into Medical Billing and Coding | Go Into Medical Billing" description="New to medical billing? Test your skills on practice claims, then compare training paths, pay in your state, schools and beginner exams." schema={schema}>
   <section class="hero">
     <div class="in">
       <div class="copy">
-        <h1>Work in health care without touching a patient.</h1>
-        <p>Medical billers get clinics paid and keep patients from being charged by mistake. You don't need a degree to begin, and you can try the work right here.</p>
+        <h1>How to get into medical billing and coding</h1>
+        <p class="hook">Work in health care without touching a patient.</p>
+        <p>Medical billers get clinics paid and keep patients from being charged by mistake. You don't need a degree to begin, and you can test your skills right here.</p>
         <p class="cta"><a class="btn" href="/find-my-path/">Find my path</a><a class="btn ghost" href="/what-is-medical-billing/">What do billers do?</a></p>
       </div>
       <TryTheJob />
@@ -26,6 +32,7 @@ import Starter from '../components/Starter.astro';
   .hero{background:var(--pink);padding:clamp(30px,4.4vw,64px) max(5vw,18px) clamp(44px,5vw,72px)}
   .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:32px 60px;align-items:center}
   .copy p{font-size:20px;margin-top:20px;max-width:34em}
+  .copy .hook{font:650 clamp(22px,2.3vw,28px)/1.2 var(--head);color:var(--red-deep);margin-top:18px;text-wrap:balance}.copy .hook+p{margin-top:12px}
   .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px!important}.cta .btn{font-size:17px}
   @media(max-width:980px){.in{grid-template-columns:minmax(0,1fr)}.copy p{margin-top:14px;font-size:18px}.cta{margin-top:18px!important}}
 </style>

@@ -20,7 +20,7 @@ related:
   - "/guides/denial-codes/"
   - "/careers/medical-biller/"
   - "/careers/revenue-cycle-manager/"
-  - "/try-the-job/"
+  - "/test-your-skills/"
 group: "The main jobs"
 pay: "biller"
 ---

@@ -21,7 +21,7 @@ sources:
   - {"t": "U.S. Bureau of Labor Statistics, wages, May 2025", "u": "https://www.bls.gov/oes/"}
 related:
   - "/is-it-for-me/"
-  - "/try-the-job/"
+  - "/test-your-skills/"
   - "/paths/"
   - "/guides/billing-vs-coding/"
 ---

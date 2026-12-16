@@ -4,7 +4,7 @@ const ask = ['What will I pay in total, with books, fees and the exam?','Which e
 ---
 <section id="schools" class="band">
   <div class="in">
-    <h2>Find a school, then make it earn your money.</h2>
+    <h2>Find a medical billing and coding school, then make it earn your money.</h2>
     <p class="lead">We list {schools.length} schools from government records, with prices. They don't pay to be there.</p>
     <form id="s-go"><label class="field">Your state<select id="s-st">{states.map((s) => <option value={`/schools/${s.slug}/`}>{s.name}</option>)}</select></label><button class="btn">Show schools</button><a class="btn ghost" href="/schools/online/">Online schools</a></form>
     <div class="cols"><Ads />

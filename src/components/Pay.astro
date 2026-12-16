@@ -5,7 +5,7 @@ const money = (n) => '$' + n.toLocaleString('en-US');
 ---
 <section id="pay" class="band">
   <div class="in">
-    <div class="head"><h2>What does it pay where you live?</h2>
+    <div class="head"><h2>What do medical billers and coders make where you live?</h2>
       <label for="p-state">Your state<select id="p-state">{pay.states.map((s) => <option value={s.id} selected={s.id==='TX'}>{s.name}</option>)}</select></label></div>
     <div class="cols">
       <div class="now" aria-live="polite">

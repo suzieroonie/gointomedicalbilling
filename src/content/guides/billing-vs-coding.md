@@ -17,7 +17,7 @@ related:
   - "/careers/medical-biller/"
   - "/careers/medical-coder/"
   - "/certifications/"
-  - "/try-the-job/"
+  - "/test-your-skills/"
 group: "Deciding"
 ---
 ## The short version

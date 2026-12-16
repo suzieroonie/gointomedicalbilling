@@ -39,7 +39,7 @@ Both lead to the same beginner exams. Run your own figures in the [cost calculat
 - you earn less than about $35,000 now
 - you can train for under $8,000, or with grants
 - you want steady indoor work with regular hours
-- you've [tried the work](/try-the-job/) and liked it
+- you've [tried the work](/test-your-skills/) and liked it
 
 ## It's probably not worth it if
 

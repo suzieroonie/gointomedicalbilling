@@ -15,7 +15,7 @@ sources:
   - {"t": "CMS, claim adjustment code updates", "u": "https://www.cms.gov/files/document/r13791cp.pdf"}
 related:
   - "/careers/denials-specialist/"
-  - "/try-the-job/"
+  - "/test-your-skills/"
   - "/guides/glossary/"
   - "/certifications/cpb/"
 group: "Learning the work"

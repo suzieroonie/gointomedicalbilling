@@ -14,7 +14,7 @@ sources:
   - {"t": "AHIMA, CCA certification", "u": "https://www.ahima.org/certification/CCA"}
 related:
   - "/guides/glossary/"
-  - "/try-the-job/"
+  - "/test-your-skills/"
   - "/certifications/cca/"
   - "/guides/how-long-does-it-take/"
 group: "Deciding"

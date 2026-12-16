@@ -38,7 +38,7 @@ pay: "biller"
 
 ## How to become one
 
-1. **Make sure you'd like it.** [Try three claims](/try-the-job/).
+1. **Make sure you'd like it.** [Try three claims](/test-your-skills/).
 2. **Choose a path.** Either start in a [front desk or registration job](/paths/on-the-job/), or earn a [certificate](/paths/certificate/).
 3. **Pass a beginner exam.** The [CPB](/certifications/cpb/) is all billing. The [CBCS](/certifications/cbcs/) covers billing and coding.
 4. **Apply widely.** Include billing companies, dental offices and therapy practices. They often hire beginners.

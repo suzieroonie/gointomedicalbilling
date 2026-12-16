@@ -12,7 +12,7 @@ faqs:
   - {"q": "What if I don't know an answer?", "a": "Say so, then explain how you'd find out. Guessing is the one thing billing managers don't want."}
 sources: []
 related:
-  - "/try-the-job/"
+  - "/test-your-skills/"
   - "/guides/denial-codes/"
   - "/get-hired/resume/"
   - "/get-hired/first-90-days/"
@@ -48,4 +48,4 @@ Don't skip the second one. It shows you already think like a biller.
 
 ## The small test
 
-Some offices give you a short exercise: spot errors on a claim, or explain a statement. Slow down and say what you're checking as you go. [Our practice claims](/try-the-job/) are good preparation.
+Some offices give you a short exercise: spot errors on a claim, or explain a statement. Slow down and say what you're checking as you go. [Our practice claims](/test-your-skills/) are good preparation.

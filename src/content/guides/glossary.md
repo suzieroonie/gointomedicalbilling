@@ -14,7 +14,7 @@ related:
   - "/guides/is-it-hard/"
   - "/guides/denial-codes/"
   - "/what-is-medical-billing/"
-  - "/try-the-job/"
+  - "/test-your-skills/"
 group: "Learning the work"
 ---
 ## Billing terms

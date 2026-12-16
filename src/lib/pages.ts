@@ -3,7 +3,7 @@ export const BASE: Record<string, string> = { guides: '/guides/', careers: '/car
 export const loose = [
   { url: '/what-is-medical-billing/', short: 'What is medical billing?', blurb: 'The job in plain words, from check-in to paid claim.' },
   { url: '/is-it-for-me/', short: 'Is it for me?', blurb: 'An honest look at who enjoys this work and who does not.' },
-  { url: '/try-the-job/', short: 'Try the job', blurb: 'Fix three denied claims and see if you like it.' },
+  { url: '/test-your-skills/', short: 'Test your skills', blurb: 'Fix three denied claims and see if you like the work.' },
   { url: '/find-my-path/', short: 'Find my path', blurb: 'Six questions, one starting plan.' },
   { url: '/cost-calculator/', short: 'Cost calculator', blurb: 'Add up the whole bill and see how long it takes to earn back.' },
   { url: '/compare-schools/', short: 'Compare schools', blurb: 'Put three schools side by side.' },
