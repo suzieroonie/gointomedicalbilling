@@ -26,7 +26,7 @@ const schema = [
       <TryTheJob />
     </div>
   </section>
-  <ClaimLine /><Fit /><Paths /><Pay /><Schools /><Exams /><Starter />
+  <ClaimLine /><Fit /><Paths /><Pay /><Schools /><Exams />{site.emailCourse && <Starter />}
 </Base>
 <style>
   .hero{background:var(--pink);padding:clamp(30px,4.4vw,64px) max(5vw,18px) clamp(44px,5vw,72px)}

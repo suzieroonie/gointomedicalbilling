@@ -15,11 +15,12 @@ The website for gointomedicalbilling.com, built with Astro.
 
 Add a guide by copying a file in `src/content/guides/` and changing its name. The file name becomes the web address.
 
-## Before launch
+The site launched December 16, 2026. Setting `launched` to `false` hides it from search engines again.
 
-1. In `src/config.ts`, set `launched` to `true`. Until then search engines are told to stay away and sample school listings show.
-2. Add a contact email.
-3. Once ESYOH approves the site, add the IDs and set `live` to `true`.
+## Still to do
+
+1. Add a contact email in `src/config.ts`.
+2. Once ESYOH approves the site, add the IDs and set `live` to `true`.
 
 ## Run it on your computer
 

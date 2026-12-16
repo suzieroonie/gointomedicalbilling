@@ -18,7 +18,7 @@ const n = (id: string) => schools.filter((s) => s.s === id).length;
   </div></section>
   <section class="band soft"><div class="in"><h2>Every state</h2>
     <ul class="st">{states.map((s) => <li><a href={`/schools/${s.slug}/`}><b>{s.name}</b><span>{n(s.id) ? `${n(s.id)} schools` : 'Schools nearby'}</span></a></li>)}</ul></div></section>
-  <section class="band"><div class="in cols"><div><h2>Big cities</h2><ul class="st c">{metros.map((m) => <li><a href={`/schools/${states.find((s) => s.id === m.state).slug}/${m.slug}/`}><b>{m.name}</b><span>Billers {money(m.biller)}</span></a></li>)}</ul><PriceNote /></div><Ads /></div></section>
+  <section class="band"><div class="in cols"><div><h2>Big cities</h2><ul class="st c">{metros.map((m) => <li><a href={`/schools/${states.find((s) => s.id === m.state).slug}/${m.slug}/`}><b>{m.name}</b><span>Billers {money(m.biller)}</span></a></li>)}</ul><PriceNote /></div><Ads fallback="next" /></div></section>
 </Base>
 <style>
   .jump{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-top:26px}.jump .field{flex:0 1 300px}.jump .btn{min-height:50px}

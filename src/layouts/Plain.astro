@@ -1,5 +1,5 @@
 ---
 import Base from './Base.astro'; import Top from '../components/Top.astro';
-const { title, description, h1, lead, crumb } = Astro.props;
+const { title, description, h1, lead, crumb, schema = [] } = Astro.props;
 ---
-<Base title={title} description={description}><Top crumbs={[[crumb]]} h1={h1} lead={lead} /><div class="band"><div class="in prose"><slot /></div></div></Base>
+<Base title={title} description={description} schema={schema}><Top crumbs={[[crumb]]} h1={h1} lead={lead} /><div class="band"><div class="in prose"><slot /></div></div></Base>
