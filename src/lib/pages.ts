@@ -9,6 +9,7 @@ export const loose = [
   { url: '/compare-schools/', short: 'Compare schools', blurb: 'Put three schools side by side.' },
   { url: '/schools/', short: 'Schools by state', blurb: 'More than 650 schools, with prices where they report them.' },
   { url: '/schools/online/', short: 'Online schools', blurb: 'Schools that report a distance option.' },
+  { url: '/research/medical-billing-school-prices/', short: 'School price study', blurb: 'What 366 schools charge, and which states cost least.' },
   { url: '/pay/', short: 'Pay by state', blurb: 'Both jobs, every state, adjusted for living costs.' },
 ];
 export async function allPages() {

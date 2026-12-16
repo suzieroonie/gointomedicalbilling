@@ -1,18 +1,18 @@
 ---
 import Base from '../layouts/Base.astro'; import Top from '../components/Top.astro'; import Ads from '../components/Ads.astro'; import { states, us } from '../lib/data';
-const inp = [['tu', 'Tuition and school fees', 4746], ['bk', 'Books and supplies', 900], ['ex', 'Exam and membership', 650], ['ot', 'Childcare, gas, anything else', 300], ['gr', 'Grants or help from an employer', 0]];
+const inp = [['tu', 'Tuition and school fees', 4746], ['bk', 'Books and supplies', 1465], ['ex', 'Exam and membership', 650], ['ot', 'Childcare, gas, anything else', 300], ['gr', 'Grants or help from an employer', 0]];
 ---
 <Base title="Medical Billing and Coding School Cost Calculator" description="Add up the real cost of medical billing and coding training, then see how many months of work it takes to earn it back in your state.">
   <Top crumbs={[['Cost calculator']]} h1="What will medical billing school really cost you?" lead="Change the numbers to match a school you're looking at. The answer updates as you type." />
   <section class="band"><div class="in cols">
     <form id="c">
-      <p class="pre"><b>Start from</b> <button type="button" data-p="4746,900,650,300">Public college</button> <button type="button" data-p="18450,0,650,300">Career school</button> <button type="button" data-p="0,250,650,0">Self-study</button></p>
+      <p class="pre"><b>Start from</b> <button type="button" data-p="4746,1465,650,300">Public college</button> <button type="button" data-p="18450,0,650,300">Career school</button> <button type="button" data-p="0,250,650,0">Self-study</button></p>
       {inp.map(([id, t, v]: any) => <label class="field">{t}<span class="d"><i>$</i><input id={id} type="number" inputmode="numeric" min="0" step="50" value={v} /></span></label>)}
       <label class="field">What you earn now, per year<span class="d"><i>$</i><input id="now" type="number" inputmode="numeric" min="0" step="500" value="31000" /></span></label>
       <div class="two"><label class="field">State<select id="st">{states.map((s) => <option value={s.id} selected={s.id === 'NJ'}>{s.name}</option>)}</select></label><label class="field">Job<select id="jb"><option value="b">Billing</option><option value="c">Coding</option></select></label></div>
     </form>
     <div class="out" aria-live="polite"><h2>You'd pay</h2><strong id="tot"></strong><p id="say"></p><dl><div><dt>Likely starting pay</dt><dd id="lo"></dd></div><div><dt>Middle pay in your state</dt><dd id="mid"></dd></div><div><dt>Raise over what you earn now</dt><dd id="up"></dd></div></dl></div>
-  </div><div class="in"><p class="small nt">Likely starting pay is our own estimate: a third of the way from your state's lowest-paid tenth to its middle, using May 2025 government wages. Figures are before tax. The public college and career school amounts are national middle prices for 2024–25. Book costs are a rough guide, so use the school's own figure.</p></div></section>
+  </div><div class="in"><p class="small nt">Likely starting pay is our own estimate: a third of the way from your state's lowest-paid tenth to its middle, using May 2025 government wages. Figures are before tax. The public college and career school amounts are national middle prices for 2024–25. The public college book cost is the national middle too. Use the school's own figures when you have them.</p></div></section>
   <section class="band soft"><div class="in cols"><div class="t"><h2>Ways to shrink the total</h2><ul><li>Ask for the price with books and the exam included, in writing.</li><li>Fill out the FAFSA. Grants don't have to be paid back.</li><li>Ask your employer, or the one you'd like to work for, about tuition help.</li><li>Check whether your local American Job Center pays for billing training.</li></ul><p class="acts"><a class="btn" href="/guides/financial-aid/">How to pay for it</a><a class="btn ghost" href="/guides/free-training/">Free and low-cost training</a></p></div><Ads /></div></section>
 </Base>
 <script type="application/json" id="cd" set:html={JSON.stringify(Object.fromEntries(states.map((s) => [s.id, [s.name, s.b10, s.biller, s.c10, s.coder]])))}></script>

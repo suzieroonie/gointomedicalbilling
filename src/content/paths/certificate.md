@@ -45,7 +45,7 @@ Employers ask for the second one. A good school prepares you for it, and the bes
 
 ## What it costs
 
-In 2024–25, the 284 public two-year colleges on our list charged local students a middle price of **$4,746 a year**. Among the 82 schools that report one price for a whole billing or coding program, the middle was **$18,450**.
+In 2024–25, the 284 public two-year colleges on our list charged local students a middle price of **$4,746 a year**. Among the 82 schools that report one price for a whole billing or coding program, the middle was **$18,450**. Adding a year of books brings the public figure to about $6,200, while some of the program prices already include them. [See all the numbers](/research/medical-billing-school-prices/).
 
 That's a big gap for similar material. It can still make sense to pay more if the school has classes when you're free, starts sooner or has a strong record of placing graduates. Make it prove that record.
 

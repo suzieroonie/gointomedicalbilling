@@ -10,11 +10,11 @@ const n = (id: string) => schools.filter((s) => s.s === id).length;
   <section class="band"><div class="in">
     <h2>Two kinds of school, two very different bills</h2>
     <div class="two">
-      <div class="v"><strong>$4,746</strong><h3>a year at a public two-year college</h3><p>That's the middle price for local students at the 284 public two-year colleges on our list. Many certificates take a year or less of classes.</p></div>
-      <div class="v b"><strong>$18,450</strong><h3>for a whole career school program</h3><p>That's the middle price across the 82 schools that report one total for billing or coding. Their programs are often quicker to start and run about 10 months.</p></div>
+      <div class="v"><strong>$4,746</strong><h3>a year at a public two-year college</h3><p>That's the middle price for local students at the 284 public two-year colleges on our list. Add about $1,500 for a year of books. Many certificates take a year or less of classes.</p></div>
+      <div class="v b"><strong>$18,450</strong><h3>for a whole career school program</h3><p>That's the middle price across the 82 campuses that report one total for billing or coding. Some include books. Their programs are often quicker to start and run about 10 months.</p></div>
     </div>
     <p class="lead">Career schools can still be worth it for the schedule or the job help. Get your local college's price first, so you know what the difference buys.</p>
-    <p class="acts"><a class="btn" href="/compare-schools/">Compare three schools</a><a class="btn ghost" href="/cost-calculator/">Work out your total cost</a></p>
+    <p class="acts"><a class="btn" href="/compare-schools/">Compare three schools</a><a class="btn ghost" href="/cost-calculator/">Work out your total cost</a><a class="btn ghost" href="/research/medical-billing-school-prices/">See our price study</a></p>
   </div></section>
   <section class="band soft"><div class="in"><h2>Every state</h2>
     <ul class="st">{states.map((s) => <li><a href={`/schools/${s.slug}/`}><b>{s.name}</b><span>{n(s.id) ? `${n(s.id)} schools` : 'Schools nearby'}</span></a></li>)}</ul></div></section>

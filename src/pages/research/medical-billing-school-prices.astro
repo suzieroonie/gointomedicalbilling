@@ -1,0 +1,68 @@
+---
+import Base from '../../layouts/Base.astro'; import Top from '../../components/Top.astro'; import Ads from '../../components/Ads.astro'; import Faq from '../../components/Faq.astro';
+import { schools, states, byId, money, num, median } from '../../lib/data'; import { site } from '../../config'; import { updated } from '../../lib/updated.mjs';
+const pub = schools.filter((s) => s.t === 'public' && s.l === 2 && s.yr && s.bk), whole = schools.filter((s) => s.whole && 'bc'.includes(s.wk));
+const yr = (s: any) => s.yr + s.bk;
+const mT = median(pub.map((s) => s.yr)), mP = median(pub.map(yr)), mW = median(whole.map((s) => s.whole)), PELL = 7395;
+const pellT = pub.filter((s) => s.yr <= PELL).length, pellB = pub.filter((s) => yr(s) <= PELL).length;
+const grads = schools.reduce((a, s) => a + s.g, 0), by = (t: string) => Math.round(schools.filter((s) => s.t === t).reduce((a, s) => a + s.g, 0) / grads * 100);
+const big = [...schools].sort((a, b) => b.g - a.g).slice(0, 3), bigShare = Math.round(big.reduce((a, s) => a + s.g, 0) / grads * 100);
+const STEP = 2000, MAX = 30000, bins = (v: number[]) => Array.from({ length: MAX / STEP }, (_, i) => v.filter((x) => x >= i * STEP && (x < (i + 1) * STEP)).length);
+const over = whole.filter((s) => s.whole >= MAX).length;
+const H = [{ k: 'p', t: 'One year at a public two-year college, with books', m: mP, n: pub.length, v: bins(pub.map(yr)), u: 'colleges' }, { k: 'w', t: 'A whole billing or coding program at one price', m: mW, n: whole.length, v: bins(whole.map((s) => s.whole)), u: 'campuses' }];
+const range = (i: number) => `${money(i * STEP)} to ${money((i + 1) * STEP)}`;
+const st = states.map((s) => { const v = pub.filter((x) => x.s === s.id).map((x) => x.yr); return { s, n: v.length, m: v.length ? median(v) : 0, lo: Math.min(...v), hi: Math.max(...v) }; }).filter((x) => x.n >= 3).sort((a, b) => a.m - b.m);
+const top = Math.max(...st.map((x) => x.m));
+const path = '/research/medical-billing-school-prices/';
+const schema = [
+  { '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], ['Schools', '/schools/'], ['School price study', path]].map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: site.url + u })) },
+  { '@type': 'Article', headline: 'What medical billing schools really charge', description: 'Published prices at public colleges and career schools that teach medical billing and coding.', datePublished: '2026-12-16', dateModified: updated(path), image: site.url + '/share-prices.png', mainEntityOfPage: site.url + path, author: { '@type': 'Person', '@id': site.url + '/about/#editor', name: site.author, url: site.url + '/about/#editor' }, publisher: { '@type': 'Organization', '@id': site.url + '/#organization', name: site.name } },
+  { '@type': 'Dataset', name: 'Public two-year college prices by state for schools teaching medical billing, coding or health information, 2024–25', description: 'Number of public two-year colleges with graduates in medical billing, medical coding or health information, with the median, lowest and highest yearly in-district tuition and fees, by state. Compiled from U.S. Department of Education IPEDS files.', url: site.url + path, temporalCoverage: '2024/2025', spatialCoverage: 'United States', isAccessibleForFree: true, creator: { '@type': 'Organization', name: site.name, url: site.url + '/' }, isBasedOn: 'https://nces.ed.gov/ipeds/', distribution: { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: site.url + '/data/medical-billing-school-prices-by-state.csv' } },
+];
+const faqs = [
+  { q: 'Why compare one year with a whole program?', a: `Because that's how schools report prices. Public colleges report a yearly price, and many career schools report one total. Many billing certificates take about a year of classes. Even if one took two full years, two years of public college with books comes to about ${money(mP * 2)}, still below the career school middle.` },
+  { q: 'Are career schools a bad deal?', a: 'Not always. Some start sooner, run at night or offer real job help. The point is to know the price difference before you decide what those extras are worth to you.' },
+  { q: 'Does a Pell Grant really cover it?', a: `The most a Pell Grant pays for 2026–27 is ${money(PELL)}. You need to qualify by income, and part-time students usually get less. Schools also raise prices, so ask for this year's figure.` },
+  { q: 'Can I use these figures?', a: 'Yes. You\'re welcome to use the figures, charts and state file in an article, class or report. Please link to this page as the source.' },
+];
+---
+<Base title="Medical Billing School Prices: What 366 Schools Charge" description={`We compared published prices at ${pub.length} public colleges and ${whole.length} other campuses that teach medical billing and coding. The gap is about three to one.`} image="/share-prices.png" schema={schema}>
+  <Top crumbs={[['Schools', '/schools/'], ['School price study']]} h1="What medical billing schools really charge" lead={`A whole program at a school that charges one price costs about three times as much as a year at a public two-year college, books included. We checked ${pub.length + whole.length} published prices in federal records.`} by />
+  <section class="band"><div class="in">
+    <div class="two"><div class="v"><strong>{money(mP)}</strong><h2>One year at a public two-year college</h2><p>Tuition and fees of {money(mT)}, plus a year of books. Middle of {pub.length} colleges, at the local student price.</p></div>
+      <div class="v b"><strong>{money(mW)}</strong><h2>A whole program at one price</h2><p>Middle of {whole.length} campuses, nearly all career schools. Some of these prices include books. The middle program takes 10 months.</p></div></div>
+  </div></section>
+  <section class="band soft"><div class="in"><h2>The prices barely overlap</h2><p class="lead">Each bar counts the schools in a {money(STEP)} price range. Both charts use the same scale.</p>
+    {H.map((h) => { const mx = Math.max(...h.v); return <figure class={h.k}><figcaption><b>{h.t}</b> Middle: {money(h.m)}</figcaption>
+      <div class="plot" role="img" aria-label={`${h.t}. ${h.v.map((n, i) => n ? `${n} ${h.u} charge ${range(i)}` : '').filter(Boolean).join('. ')}.`}>{h.v.map((n, i) => <div class="c" data-tip={`${n} ${h.u}, ${range(i)}`}>{n === mx && <em>{n}</em>}{n > 0 && <i style={`height:${Math.max(n / mx * 100, 2)}%`}></i>}</div>)}</div></figure>; })}
+    <div class="ax" aria-hidden="true">{[0, 10000, 20000, 30000].map((v) => <span style={`left:${v / MAX * 100}%`}>{money(v)}</span>)}</div>
+    <p class="small" id="tip" aria-live="polite">Point at or tap a bar to see its count.{over > 0 && ` ${over} campus above ${money(MAX)} isn't drawn.`}</p>
+    <details><summary>See the counts as a table</summary><div class="tw"><table><thead><tr><th>Price range</th><th>Public colleges, one year with books</th><th>Whole programs</th></tr></thead><tbody>{H[0].v.map((n, i) => (n || H[1].v[i]) ? <tr><td>{range(i)}</td><td class="n">{n}</td><td class="n">{H[1].v[i]}</td></tr> : null)}</tbody></table></div></details>
+  </div></section>
+  <section class="band gold"><div class="in two g"><div><strong>{pellT} of {pub.length}</strong><h2>public colleges cost less than a full Pell Grant</h2></div><p>The most a Pell Grant pays for 2026–27 is {money(PELL)}, and you don't pay it back. At {pellT} of these {pub.length} colleges, a year of tuition and fees costs less than that. Add books and it's still true at {pellB}. If you qualify for the full amount, the money may cover everything the college charges you. <a href="/guides/financial-aid/">See how to apply</a>.</p></div></section>
+  <section class="band"><div class="in"><h2>Cheapest and most expensive states</h2><p class="lead">Middle yearly tuition and fees for local students at public two-year colleges, 2024–25. We only show states where at least three colleges reported a price.</p>
+    <ol class="st">{st.map((x) => <li><a href={`/schools/${x.s.slug}/`}>{x.s.name}</a><div class="t"><i style={`width:${x.m / top * 100}%`}></i></div><b>{money(x.m)}</b><span>{x.n} colleges</span></li>)}</ol>
+    <p class="acts"><a class="btn ghost" href="/data/medical-billing-school-prices-by-state.csv">Get the state figures (CSV)</a><a class="btn" href="/schools/">Find schools in your state</a></p></div></section>
+  <section class="band soft"><div class="in cols"><div class="prose"><h2>Who trains the most people</h2><p>Schools awarded {num(grads)} certificates and degrees in billing, coding and health information in 2024–25. Career schools gave out {by('career')}% of them, public colleges {by('public')}% and nonprofit colleges {by('nonprofit')}%.</p><p>Three schools awarded {bigShare}% of the total: {big.map((s) => `${s.n.replace(/-Illinois|-Arizona/, '')} (${num(s.g)})`).join(', ')}. All three teach online.</p><p>Career schools and big online schools are easy to find, because they advertise. Community colleges mostly don't, so look up the one near you before you decide.</p></div>
+    <div class="prose"><h2>How we did this</h2><p>We used the U.S. Department of Education's yearly school records, known as IPEDS. We took every school that awarded a certificate or degree in medical billing, medical coding or health information in 2024–25, then matched it to the 2024–25 prices it reported.</p>
+      <ul><li><b>Public college figures</b> are full-time tuition and required fees for local students, plus the college's own estimate for books and supplies. They apply to the whole college, not only to billing classes.</li><li><b>Whole program figures</b> are the total the school reported for its billing or coding program. Books are included where the school listed them.</li><li><b>Chains count more than once.</b> The {whole.length} campuses belong to about 42 companies. Counting each company once gives a middle of about $17,200, so the gap holds.</li><li><b>Some schools are missing.</b> Schools that don't report to the government, including some online course sellers, aren't here.</li><li><b>One award isn't always one person.</b> Some students earn two.</li></ul>
+      <p>Prices go up most years, so ask each school for today's total in writing.</p></div></div></section>
+  <section class="band"><div class="in cols"><Faq items={faqs} /><Ads fallback="find" /></div></section>
+</Base>
+<style>
+  .two{display:grid;grid-template-columns:1fr 1.35fr;gap:20px}.v{background:var(--red);color:#fff;border-radius:18px;padding:26px 28px}.v.b{background:var(--plum)}
+  strong{display:block;font:750 clamp(48px,6.6vw,84px)/1 var(--head);letter-spacing:-.02em}.v h2{font-size:24px;margin:8px 0}.two.g{align-items:center;gap:36px 60px}.g h2{font-size:clamp(25px,2.6vw,32px);margin-top:6px}.g p{font-size:19px}
+  figure{margin:30px 0 0}figcaption{font-size:17px;margin-bottom:8px}figcaption b{margin-right:8px}
+  .plot{display:flex;gap:2px;height:150px;align-items:stretch;border-bottom:1.5px solid var(--ink-2)}.c{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-top:22px;cursor:default}.c:hover{background:rgb(46 16 36/.06)}
+  .c i{width:100%;background:var(--red);border-radius:4px 4px 0 0;flex:none}.w .c i{background:var(--plum)}.c em{font:700 15px var(--body);margin-bottom:3px}
+  .ax{position:relative;height:26px;font-size:14px;color:var(--ink-2);margin-top:6px}.ax span{position:absolute;transform:translateX(-50%)}.ax span:first-child{transform:none}.ax span:last-child{transform:translateX(-100%)}
+  #tip{margin-top:8px;min-height:22px;font-size:15px}details{margin-top:14px}summary{font-weight:700;cursor:pointer;padding:8px 0}table{max-width:640px}
+  .st{list-style:none;padding:0;margin:28px 0 0;columns:2;column-gap:56px}.st li{break-inside:avoid;display:grid;grid-template-columns:128px minmax(0,1fr) 66px 88px;gap:12px;align-items:center;padding:8px 0;font-size:16px}
+  .t{height:14px;background:var(--pink-soft);border-radius:4px}.t i{display:block;height:100%;background:var(--red);border-radius:0 4px 4px 0}.st b{text-align:right;font-variant-numeric:tabular-nums}.st span{font-size:14px;color:var(--ink-2)}
+  .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px 64px;align-items:start}
+  @media(max-width:900px){.st{columns:1}.cols,.two{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){.st li{grid-template-columns:108px minmax(0,1fr) 62px}.st span{display:none}.plot{height:120px}}
+</style>
+<script>
+  const tip = document.getElementById('tip')!, first = tip.textContent;
+  document.querySelectorAll<HTMLElement>('.c').forEach((c) => { const on = () => (tip.textContent = c.dataset.tip!); c.addEventListener('pointerenter', on); c.addEventListener('click', on); c.addEventListener('pointerleave', () => (tip.textContent = first)); });
+</script>

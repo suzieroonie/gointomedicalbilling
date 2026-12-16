@@ -29,8 +29,8 @@ Now put two schools beside that.
 
 | | Public college | Career school |
 |---|---|---|
-| Middle price | $4,746 a year | $18,450 for the program |
-| If your raise is $6,000 a year | Paid back in about 10 months | Paid back in about 3 years |
+| Middle price | About $6,200 a year with books | $18,450 for the program |
+| If your raise is $6,000 a year | Paid back in about a year | Paid back in about 3 years |
 
 Both lead to the same beginner exams. Run your own figures in the [cost calculator](/cost-calculator/).
 

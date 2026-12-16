@@ -2,7 +2,7 @@
 title: "How Much Does Medical Billing and Coding School Cost?"
 description: "What medical billing and coding school costs, from government price data on public colleges and career schools."
 h1: "What does medical billing and coding school cost?"
-lead: "We checked government price records for every school on our list. The same training can cost four times as much down the street."
+lead: "We checked government price records for every school on our list. A whole program at one school can cost three times as much as a year at the college down the street, even with books."
 short: "What school costs"
 blurb: "Real prices, and the extras schools leave out."
 order: 7
@@ -15,6 +15,7 @@ sources:
   - {"t": "AAPC, Taking the CPC exam", "u": "https://www.aapc.com/certifications/cpc/taking-the-cpc-exam"}
   - {"t": "AAPC, Taking the CPB exam", "u": "https://www.aapc.com/certifications/cpb/taking-the-cpb-exam"}
 related:
+  - "/research/medical-billing-school-prices/"
   - "/cost-calculator/"
   - "/guides/financial-aid/"
   - "/guides/free-training/"
@@ -27,10 +28,10 @@ These are tuition and fees for 2024–25, the newest prices the government has p
 
 | Kind of school | Middle price | Half of schools fall between |
 |---|---|---|
-| Public two-year college, local students | $4,746 a year | $3,660 and $5,392 |
+| Public two-year college, local students | $4,746 a year, or about $6,200 with books | $3,660 and $5,392 |
 | Schools that price the whole billing or coding program | $18,450 | $16,728 and $19,900 |
 
-The first row covers 284 public colleges. The second covers 82 schools, most of them career schools. The cheapest whole program was $2,725 and the most expensive was $44,850.
+The first row covers 284 public colleges. The second covers 82 campuses, most of them career schools, and some of those prices already include books. [See the full price study](/research/medical-billing-school-prices/). The cheapest whole program was $2,725 and the most expensive was $44,850.
 
 ## Extras to ask about
 
