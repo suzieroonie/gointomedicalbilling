@@ -4,7 +4,7 @@ const here = Astro.url.pathname;
 ---
 <header>
   <div class="in">
-    <a class="logo" href="/"><svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#d63a22"/><path d="M8 16.5h13m-5.5-6 6 6-6 6" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Go Into Medical Billing</span></a>
+    <a class="logo" href="/"><img src="/logo.svg" alt="Go Into Medical Billing" width="314" height="40" /></a>
     <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav" aria-label="Main">{nav.map(([t,h]) => <a href={h} aria-current={here.startsWith(h) ? 'page' : undefined}>{t}</a>)}<a class="go" href="/find-my-path/">Find my path</a></nav>
   </div>
@@ -12,13 +12,13 @@ const here = Astro.url.pathname;
 <style>
   header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1.5px solid var(--rule);padding:0 max(4vw,18px)}
   .in{display:flex;align-items:center;justify-content:space-between;gap:4px 18px;flex-wrap:wrap;max-width:1320px}
-  .logo{display:flex;align-items:center;gap:10px;font:700 20px var(--head);color:var(--ink);text-decoration:none;padding:11px 0;white-space:nowrap}
+  .logo{flex:none;display:block;padding:12px 0}.logo img{display:block;height:36px;width:auto}
   nav{display:flex;align-items:center;gap:2px}
   nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;padding:12px 9px;border-radius:9px}
   nav a:hover{background:var(--pink)}nav a[aria-current]{color:var(--red-deep);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px}
   nav .go{background:var(--red);color:#fff;padding:10px 16px;margin-left:8px;text-decoration:none!important;color:#fff!important}nav .go:hover{background:var(--red-deep)}
   button{display:none;min-height:44px;padding:0 18px;border:2px solid var(--ink);border-radius:10px;background:#fff;font-weight:700;cursor:pointer}
-  @media(max-width:420px){.logo{font-size:18px;gap:8px}.logo svg{width:30px;height:30px}button{padding:0 13px!important}.in{gap:4px 10px}}
+  @media(max-width:420px){.logo img{height:30px}button{padding:0 13px!important}.in{gap:4px 10px}}
   @media(max-width:1120px){
     button{display:block}nav{display:none;width:100%;flex-wrap:wrap;padding:4px 0 16px}
     nav.open{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}nav a{font-size:18px;padding:12px;background:var(--pink-soft)}nav .go{grid-column:1/-1;margin:6px 0 0;text-align:center;padding:14px}
