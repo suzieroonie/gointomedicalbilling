@@ -1,0 +1,8 @@
+---
+import { getCollection, render } from 'astro:content';
+import Article from '../../layouts/Article.astro';
+export async function getStaticPaths() { return (await getCollection('certs')).map((e) => ({ params: { slug: e.id }, props: { e } })); }
+const { e } = Astro.props;
+const { Content, headings } = await render(e);
+---
+<Article d={e.data} headings={headings} crumbs={[['Exams','/certifications/'],[e.data.short]]}><Content /></Article>

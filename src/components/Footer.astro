@@ -1,0 +1,27 @@
+---
+const cols = [
+  ['Getting started', [['What is medical billing?','/what-is-medical-billing/'],['Is it for me?','/is-it-for-me/'],['Try the job','/try-the-job/'],['Find my path','/find-my-path/'],['Cost calculator','/cost-calculator/'],['Compare schools','/compare-schools/']]],
+  ['Training', [['Schools by state','/schools/'],['Online schools','/schools/online/'],['Four ways in','/paths/'],['Certifications','/certifications/'],['Paying for school','/guides/financial-aid/']]],
+  ['Working', [['Pay by state','/pay/'],['Career guides','/careers/'],['First job with no experience','/get-hired/no-experience/'],['Resume help','/get-hired/resume/'],['Denial codes','/guides/denial-codes/']]],
+  ['This site', [['About','/about/'],['Where our numbers come from','/how-we-work/'],['Contact','/contact/'],['Privacy','/privacy/'],['Terms','/terms/']]],
+];
+---
+<footer class="band">
+  <div class="in">
+    <div class="links">{cols.map(([h, l]: any) => <div><h2>{h}</h2><ul>{l.map(([t, u]: any) => <li><a href={u}>{t}</a></li>)}</ul></div>)}</div>
+    <div class="fine">
+      <p><strong>How this site makes money.</strong> Some schools pay to be listed, and those listings are marked "Sponsored." They don't change our advice, our pay figures or the order of the schools in our lists.</p>
+      <p>Go Into Medical Billing is independent. We aren't connected to AAPC, AHIMA, NHA, any school or any government agency. Pay figures describe groups of workers and don't predict what you'll earn.</p>
+      <p>© 2026 Go Into Medical Billing</p>
+    </div>
+  </div>
+</footer>
+<style>
+  footer{background:var(--plum);color:#fff;padding-block:56px}
+  .links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 28px}
+  h2{font-size:21px}ul{list-style:none;margin:12px 0 0;padding:0}
+  a{color:#fbe6f1;display:inline-block;padding:6px 0;text-decoration:none}a:hover{text-decoration:underline}
+  .fine{display:grid;grid-template-columns:1fr 1fr;gap:14px 48px;font-size:15px;color:#ecd2e2;margin-top:40px;padding-top:28px;border-top:1.5px solid rgb(255 255 255/.22)}
+  .fine strong{color:#fff}
+  @media(max-width:820px){.links{grid-template-columns:1fr 1fr}.fine{grid-template-columns:minmax(0,1fr)}}
+</style>

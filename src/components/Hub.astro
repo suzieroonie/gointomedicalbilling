@@ -1,0 +1,9 @@
+---
+// A hub page: groups of links to every page in one collection.
+import { inCol } from '../lib/pages';
+const { col, groups } = Astro.props;
+const P = await inCol(col);
+const G = groups ?? [[null, P]].map(([g]) => g);
+---
+{G.map((g: any) => { const list = g ? P.filter((p) => p.group === g) : P; return <section class="grp">{g && <h2>{g}</h2>}<ul class="links-grid">{list.map((p) => <li><a href={p.url}><b>{p.short}</b><span>{p.blurb}</span></a></li>)}</ul></section>; })}
+<style>.grp+.grp{margin-top:52px}.grp h2{font-size:clamp(27px,3vw,38px)}</style>

@@ -1,0 +1,30 @@
+---
+const exams = [
+  ['CBCS','Certified Billing and Coding Specialist','NHA','Covers billing and coding together. Many certificate programs prepare you for this one.','You want to keep both doors open'],
+  ['CPB','Certified Professional Biller','AAPC','All about billing: insurance rules, claims, denials and collections.','You know you want billing'],
+  ['CPC','Certified Professional Coder','AAPC','Coding for doctors\' offices. New coders start with an apprentice label until they gain experience.','You liked the detective work most'],
+  ['CCA','Certified Coding Associate','AHIMA','A first coding exam that covers hospitals as well as doctors\' offices.','You\'d like to work in a hospital'],
+];
+const jobs = [['Patient registration clerk','Check people in and get their insurance right'],['Insurance verification specialist','Confirm what a plan covers before the visit'],['Charge entry clerk','Type visit details into the billing system'],['Payment poster','Match insurer payments to the right accounts'],['Medical billing clerk','Send claims and answer billing questions'],['Claims follow-up specialist','Chase unpaid and denied claims']];
+---
+<section id="exams" class="band">
+  <div class="in two">
+    <div><h2>Start with one of these four exams.</h2><p class="lead">No state requires a license. Employers look for one of these instead, and you only need one.</p>
+      <ul class="ex">{exams.map(([c,n,o,d,b]) => <li><b><a href={`/certifications/${c.toLowerCase()}/`}>{c}</a></b><div><h3>{n}</h3><p>{d}</p><p class="b"><span>Pick it if:</span> {b}. Run by {o}.</p></div></li>)}</ul><p class="acts"><a class="btn ghost" href="/certifications/">Compare all ten exams</a></p></div>
+    <div id="hired" class="jobs"><h2>Search these job titles first.</h2><p>"Medical biller" ads often ask for experience. These six are easier ways through the door.</p>
+      <dl>{jobs.map(([t,d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl><p class="acts"><a class="btn" href="/get-hired/no-experience/">How to get the first job</a></p></div>
+  </div>
+</section>
+<style>
+  .two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:48px 56px}
+  .ex{list-style:none;margin:30px 0 0;padding:0}
+  .ex li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:20px;padding:22px 0;border-top:1.5px solid var(--rule)}
+  .ex b{font:750 36px/1 var(--head)}.ex b a{color:var(--red)}.jobs .btn{background:#fff;color:var(--ink)}
+  .ex h3+p{margin-top:6px;color:var(--ink-2)}.b{margin-top:6px}.b span{font-weight:700}
+  .jobs{background:var(--red-deep);color:#fff;border-radius:22px;padding:clamp(24px,3vw,38px);align-self:start}
+  .jobs h2{font-size:clamp(28px,3vw,36px)}.jobs>p{margin-top:12px}
+  dl{margin:20px 0 0}dl div{padding:13px 0;border-top:1.5px solid rgb(255 255 255/.35)}
+  dt{font:650 20px/1.2 var(--head)}dd{margin:3px 0 0}
+  @media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+  @media(max-width:480px){.ex li{grid-template-columns:minmax(0,1fr);gap:6px}}
+</style>

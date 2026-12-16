@@ -1,0 +1,22 @@
+import pay from '../data/pay.json';
+import raw from '../data/schools.json';
+export const us = pay.us, states = pay.states as any[], metros = pay.metros as any[];
+export const schools = raw as any[];
+export const byId = (id: string) => states.find((s) => s.id === id);
+export const money = (n: number) => '$' + Math.round(n).toLocaleString('en-US');
+export const num = (n: number) => n.toLocaleString('en-US');
+export const FIELD: Record<string, string> = { b: 'Medical billing', c: 'Medical coding', h: 'Health information' };
+export const AWARD: Record<string, string> = { s: 'short certificate', y: 'certificate', a: 'associate degree', b: "bachelor's degree" };
+export const TYPE: Record<string, string> = { public: 'Public college', nonprofit: 'Nonprofit college', career: 'Career school' };
+export const median = (v: number[]) => { const s = [...v].sort((a, b) => a - b), m = s.length >> 1; return s.length ? (s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2) : 0; };
+export const gap = (v: number, u: number) => (v === u ? 'the same as' : `${money(Math.abs(v - u))} ${v > u ? 'above' : 'below'}`);
+export const pct = (n: number) => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n) + '%';
+export const rank = (key: string, id: string) => [...states].filter((s) => s[key] != null).sort((a, b) => b[key] - a[key]).findIndex((s) => s.id === id) + 1;
+export const programs = (s: any) => {
+  const g: Record<string, string[]> = {};
+  for (const k of s.p) (g[k[0]] ??= []).push(AWARD[k[1]]);
+  return Object.entries(g).sort((a, b) => 'bch'.indexOf(a[0]) - 'bch'.indexOf(b[0])).map(([k, v]) => ({ k, field: FIELD[k], awards: [...new Set(v)].join(', '), online: s.o.includes(k) }));
+};
+export const price = (s: any): [string, string] => s.whole ? [money(s.whole), `whole ${FIELD[s.wk].toLowerCase()} program${s.mo ? `, about ${s.mo} months` : ''}`] : s.yr ? [money(s.yr), s.t === 'public' ? 'a year for local students' : 'a year'] : ['Ask the school', 'no price reported'];
+const list = (a: string[]) => a.length < 2 ? a.join('') : a.length === 2 ? a.join(' and ') : a.slice(0, -1).join(', ') + ' and ' + a.at(-1);
+export { list };

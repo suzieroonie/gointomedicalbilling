@@ -1,0 +1,6 @@
+---
+import { getEntry, render } from 'astro:content';
+import Article from '../layouts/Article.astro';
+const e = (await getEntry('start', 'is-it-for-me'))!; const { Content, headings } = await render(e);
+---
+<Article d={e.data} headings={headings} crumbs={[['Start here', '/what-is-medical-billing/'], ['Is it for me?']]}><Content /></Article>

@@ -1,0 +1,11 @@
+---
+import { site } from '../config';
+const { crumbs = [], h1, lead, by = false } = Astro.props;
+---
+<div class="ptop"><div class="in">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a>{crumbs.map(([t, u]: any) => <><span aria-hidden="true">›</span>{u ? <a href={u}>{t}</a> : <span>{t}</span>}</>)}</nav>
+  <h1>{h1}</h1>
+  {lead && <p class="lead">{lead}</p>}
+  {by && <p class="by">{site.author && <>By {site.author}. </>}{site.reviewer && <>Reviewed by {site.reviewer}. </>}Updated {site.updated}.</p>}
+  <slot />
+</div></div>

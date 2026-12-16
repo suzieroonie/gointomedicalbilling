@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro'; import Top from '../../components/Top.astro'; import Ads from '../../components/Ads.astro'; import PriceNote from '../../components/PriceNote.astro';
+import { states, schools, metros, money } from '../../lib/data';
+const n = (id: string) => schools.filter((s) => s.s === id).length;
+---
+<Base title="Medical Billing and Coding Schools by State | Go Into Medical Billing" description="Find medical billing and coding schools in your state. Real programs, real graduate counts and published prices for more than 650 schools.">
+  <Top crumbs={[['Schools']]} h1="Find a medical billing and coding school near you" lead={`We list ${schools.length} schools that had graduates in billing, coding or health information in 2024–25, with prices wherever the school reports them.`}>
+    <form class="jump" id="jump"><label class="field">Your state<select id="j">{states.map((s) => <option value={`/schools/${s.slug}/`}>{s.name}</option>)}</select></label><button class="btn">Show schools</button><a class="btn ghost" href="/schools/online/">Online schools</a></form>
+  </Top>
+  <section class="band"><div class="in">
+    <h2>Two kinds of school, two very different bills</h2>
+    <div class="two">
+      <div class="v"><strong>$4,746</strong><h3>a year at a public two-year college</h3><p>That's the middle price for local students at the 284 public two-year colleges on our list. Many certificates take a year or less of classes.</p></div>
+      <div class="v b"><strong>$18,450</strong><h3>for a whole career school program</h3><p>That's the middle price across the 82 schools that report one total for billing or coding. Their programs are often quicker to start and run about 10 months.</p></div>
+    </div>
+    <p class="lead">Career schools can still be worth it for the schedule or the job help. Get your local college's price first, so you know what the difference buys.</p>
+    <p class="acts"><a class="btn" href="/compare-schools/">Compare three schools</a><a class="btn ghost" href="/cost-calculator/">Work out your total cost</a></p>
+  </div></section>
+  <section class="band soft"><div class="in"><h2>Every state</h2>
+    <ul class="st">{states.map((s) => <li><a href={`/schools/${s.slug}/`}><b>{s.name}</b><span>{n(s.id) ? `${n(s.id)} schools` : 'Schools nearby'}</span></a></li>)}</ul></div></section>
+  <section class="band"><div class="in cols"><div><h2>Big cities</h2><ul class="st c">{metros.map((m) => <li><a href={`/schools/${states.find((s) => s.id === m.state).slug}/${m.slug}/`}><b>{m.name}</b><span>Billers {money(m.biller)}</span></a></li>)}</ul><PriceNote /></div><Ads /></div></section>
+</Base>
+<style>
+  .jump{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-top:26px}.jump .field{flex:0 1 300px}.jump .btn{min-height:50px}
+  .two{display:grid;grid-template-columns:1fr 1.5fr;gap:20px;margin-top:30px}
+  .v{background:var(--gold);border-radius:18px;padding:26px 28px}.b{background:var(--red-deep);color:#fff}
+  .v strong{font:750 clamp(50px,7vw,84px)/1 var(--head);letter-spacing:-.02em}.v h3{margin:6px 0 10px}
+  .st{list-style:none;padding:0;margin:26px 0 0;columns:4 210px;column-gap:36px}.st li{break-inside:avoid;border-top:1.5px solid var(--rule)}
+  .st a{display:flex;justify-content:space-between;gap:10px;padding:12px 0;text-decoration:none;color:var(--ink);align-items:baseline}.st a:hover b{text-decoration:underline}.st b{color:var(--red-deep);font-weight:700}.st span{font-size:15px;color:var(--ink-2);text-align:right}
+  .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 64px;align-items:start}.c{columns:1}
+  @media(min-width:1100px){.c{columns:2;column-gap:32px}.c a{display:block}.c span{display:block;text-align:left}}
+  @media(max-width:860px){.two,.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script>document.getElementById('jump')!.addEventListener('submit', (e) => { e.preventDefault(); location.href = (document.getElementById('j') as HTMLSelectElement).value; });</script>

@@ -1,0 +1,11 @@
+---
+import Base from '../../layouts/Base.astro'; import Top from '../../components/Top.astro'; import Hub from '../../components/Hub.astro'; import Faq from '../../components/Faq.astro';
+const jobs = [['Patient registration clerk','Front desk or retail work','/careers/patient-registration-clerk/'],['Insurance verification specialist','Phone or call center work','/careers/insurance-verification-specialist/'],['Payment poster','Cash handling or bookkeeping','/careers/payment-poster/'],['Charge entry clerk','Fast, accurate typing','/get-hired/no-experience/'],['Medical records clerk','Filing or office work','/get-hired/no-experience/'],['Patient account representative','Calling customers about bills','/get-hired/no-experience/']];
+---
+<Base title="How to Get Hired in Medical Billing as a Beginner" description="Get your first medical billing job: titles that hire beginners, resume and interview help, remote work and your first 90 days.">
+  <Top crumbs={[['Get hired']]} h1="Get your first medical billing job" lead="School gets you ready. This part gets you paid. Start looking before you finish your program." />
+  <section class="band"><div class="in"><Hub col="hired" /></div></section>
+  <section class="band" style="background:var(--red-deep);color:#fff"><div class="in"><h2>What did you do before? Search for this.</h2><ul class="jb">{jobs.map(([t, d, u]) => <li><a href={u}><span>{d}</span><b>{t}</b></a></li>)}</ul></div></section>
+  <section class="band"><div class="in" style="max-width:900px"><Faq items={[{ q: 'How many applications should I expect to send?', a: 'Plan on dozens, spread over a few months. Mix billing jobs with the six titles above, which ask for less experience.' }, { q: 'Should I get certified before I apply?', a: 'Not for registration, verification or posting jobs. For jobs called biller or coder, a certification or a test date on your resume helps a lot.' }]} /></div></section>
+</Base>
+<style>.jb{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:0 40px}.jb a{display:block;color:#fff;text-decoration:none;padding:16px 0 18px;border-top:1.5px solid rgb(255 255 255/.35)}.jb span{display:block;color:#ffd9cf}.jb b{font:700 24px/1.2 var(--head)}.jb a:hover b{text-decoration:underline}</style>

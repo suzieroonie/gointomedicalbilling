@@ -1,0 +1,83 @@
+---
+import Base from '../../../layouts/Base.astro'; import Top from '../../../components/Top.astro'; import Ads from '../../../components/Ads.astro'; import Faq from '../../../components/Faq.astro'; import Sources from '../../../components/Sources.astro'; import SchoolList from '../../../components/SchoolList.astro'; import PayBars from '../../../components/PayBars.astro'; import PriceNote from '../../../components/PriceNote.astro';
+import { states, schools, metros, us, money, num, pct, gap, rank, byId, median, list } from '../../../lib/data'; import { site } from '../../../config';
+export function getStaticPaths() { return states.map((s) => ({ params: { state: s.slug }, props: { s } })); }
+const { s } = Astro.props;
+const the = s.id === 'DC' ? 'Washington, D.C.' : s.name;
+const own = schools.filter((x) => x.s === s.id);
+const near = s.near.map(byId);
+const L = own.length ? own : schools.filter((x) => s.near.includes(x.s) && x.m === '47900');
+const pub = own.filter((x) => x.t === 'public'), online = own.filter((x) => x.o.length);
+const cheap = [...own].filter((x) => x.t === 'public' && x.l === 2 && x.yr).sort((a, b) => a.yr - b.yr)[0];
+const years = pub.filter((x) => x.l === 2 && x.yr).map((x) => x.yr);
+const whole = own.filter((x) => x.whole && 'bc'.includes(x.wk)).sort((a, b) => a.whole - b.whole);
+const bill = own.filter((x) => x.p.some((k: string) => k[0] === 'b')), code = own.filter((x) => x.p.some((k: string) => k[0] === 'c')), hit = own.filter((x) => x.p.some((k: string) => k[0] === 'h'));
+const top = own[0];
+const cities = metros.filter((m) => m.states.includes(s.id));
+const bR = rank('bReal', s.id), cR = rank('cReal', s.id);
+const higher = s.coder - s.biller;
+const grows = (g: number | null, u: number) => g == null ? null : g > u + 2 ? 'faster than' : g < u - 2 ? 'slower than' : 'about the same as';
+const pl = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const lead = own.length
+  ? `${pl(own.length, 'school')} in ${the} had graduates in billing, coding or health information last year. ${pub.length ? `${pub.length === own.length ? 'All' : pub.length} ${pub.length === 1 ? 'is a' : 'are'} public college${pub.length === 1 ? '' : 's'}` : 'None are public colleges'}, and the middle pay for billers here is ${money(s.biller)}.`
+  : `No school inside the District had graduates in this field last year, but ${pl(L.length, 'school')} in the Washington area did. The middle pay for billers here is ${money(s.biller)}.`;
+const faqs = [
+  { q: `Do you need a license to be a medical biller or coder in ${the}?`, a: `No. Medical billers and coders aren't licensed, in ${the} or in any other state. Employers look for a certification instead, such as the CBCS, CPB, CPC or CCA.` },
+  { q: `How much do medical billers make in ${the}?`, a: `The middle pay for billing clerks in ${the} was ${money(s.biller)} a year in May 2025. The lowest-paid tenth earned under ${money(s.b10)}, which is a fairer guide to a first job, and the highest-paid tenth earned over ${money(s.b90)}.` },
+  { q: `How much do medical coders make in ${the}?`, a: `The middle pay for medical records specialists, the group that includes coders, was ${money(s.coder)} a year in ${the} in May 2025. The range ran from under ${money(s.c10)} to over ${money(s.c90)}.` },
+  ...(cheap ? [{ q: `What is the cheapest medical billing and coding school in ${the}?`, a: `Of the public two-year colleges on this page, ${cheap.n} in ${cheap.c} reported the lowest yearly price, at ${money(cheap.yr)} in tuition and fees for local students in 2024–25. Books, supplies and the certification exam are usually extra.` }] : []),
+  { q: `Can I take classes online in ${the}?`, a: online.length ? `Yes. ${pl(online.length, 'school')} on this page report${online.length === 1 ? 's' : ''} a distance option for at least one of these programs. You can also enroll with a national online school, as long as it accepts students from ${the}.` : `None of the schools on this page reported a distance option, but national online schools may accept students from ${the}. Ask each one before you apply.` },
+];
+const src = [{ t: 'U.S. Department of Education, IPEDS completions and directory, 2024–25', u: 'https://nces.ed.gov/ipeds/' }, { t: 'U.S. Bureau of Labor Statistics, Occupational Employment and Wage Statistics, May 2025', u: 'https://www.bls.gov/oes/' }, { t: 'Projections Central, state job projections, 2024–2034', u: 'https://projectionscentral.org/longterm' }, { t: 'U.S. Bureau of Economic Analysis, regional price levels, 2025', u: 'https://fred.stlouisfed.org/release?rid=403' }];
+const url = `/schools/${s.slug}/`;
+const schema = [{ '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], ['Schools', '/schools/'], [s.name, url]].map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: site.url + u })) }, { '@type': 'ItemList', name: `Medical billing and coding schools in ${the}`, numberOfItems: L.length, itemListElement: L.slice(0, 25).map((x: any, i: number) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'CollegeOrUniversity', name: x.n, address: { '@type': 'PostalAddress', addressLocality: x.c, addressRegion: x.s }, ...(x.w ? { url: 'https://' + x.w } : {}) } })) }];
+---
+<Base title={((t) => t.length > 50 ? t : t + ': Cost and Pay')(`Medical Billing and Coding Schools in ${(s.id === 'DC' ? 'Washington, D.C.' : s.name)}`)} description={`Compare ${L.length} medical billing and coding schools in ${the} by price and program, and see what billers and coders earn there.`} schema={schema}>
+  <Top crumbs={[['Schools', '/schools/'], [s.name]]} h1={`Medical billing and coding schools in ${the}`} lead={lead}>
+    <p class="acts"><a class="btn" href="#schools">See the schools</a><a class="btn ghost" href="#pay">See the pay</a></p>
+  </Top>
+  <section id="schools" class="band"><div class="in">
+    <h2>{own.length ? `Schools in ${the}` : 'Schools around Washington'}</h2>
+    {own.length > 0 && <p class="lead">{list([bill.length && `${bill.length} taught billing`, code.length && `${code.length} taught coding`, hit.length && `${hit.length} taught health information, a broader records degree`].filter(Boolean) as string[])}. {top && `${top.n} had the most graduates, with ${num(top.g)}.`}</p>}
+    <div class="gapd"><SchoolList list={L} showState={!own.length} /></div><PriceNote />
+  </div></section>
+  <section class="band soft"><div class="in cols">
+    <div class="txt"><h2>What you could pay in {the}</h2>
+      {years.length > 0 && <p>At the {years.length === 1 ? 'one public two-year college' : `${years.length} public two-year colleges`} here with a published price, local students pay {years.length > 1 ? <>a middle price of <b>{money(median(years))}</b> a year, against $4,746 nationally</> : <><b>{money(years[0])}</b> a year, against a national middle of $4,746</>}. {cheap && years.length > 1 && <>The lowest is {cheap.n}, at {money(cheap.yr)}.</>}</p>}
+      {whole.length > 0 && <p>{whole[0].whole === whole.at(-1).whole && whole.length > 1 ? <>The {whole.length} programs with one published total each cost <b>{money(whole[0].whole)}</b> for the whole program.</> : whole.length === 1 ? <>{whole[0].n} reports <b>{money(whole[0].whole)}</b> for its whole program.</> : <>Schools that report one total price range from <b>{money(whole[0].whole)}</b> to <b>{money(whole.at(-1).whole)}</b> for the whole program.</>} Compare that with the public price before you sign anything.</p>}
+      {!years.length && !whole.length && <p>Schools here didn't report prices we can compare fairly. Ask each one for a written total that includes books, fees and the exam.</p>}
+      <p>If money is tight, fill out the FAFSA first. Pell Grants go up to $7,395 for 2026–27, you don't pay them back, and some programs as short as eight weeks can now qualify.</p>
+      <p class="acts"><a class="btn" href="/cost-calculator/">Work out your total cost</a><a class="btn ghost" href="/guides/financial-aid/">How aid works</a></p></div>
+    <Ads place={s.name} />
+  </div></section>
+  <section id="pay" class="band"><div class="in">
+    <h2>What billers and coders earn in {the}</h2>
+    <div class="cols p"><PayBars rows={[{ name: 'Medical billers', lo: s.b10, mid: s.biller, hi: s.b90, us: us.biller, kind: 'biller' }, { name: 'Medical coders', lo: s.c10, mid: s.coder, hi: s.c90, us: us.coder, kind: 'coder' }]} />
+      <div class="txt"><p>Billers in {the} earn {gap(s.biller, us.biller)} the U.S. middle of {money(us.biller)}. Coders earn {gap(s.coder, us.coder)} the U.S. middle of {money(us.coder)}. {Math.abs(higher) < 1000 ? 'The two jobs pay nearly the same here, so choose the work you\'d rather do.' : higher > 0 ? `Coding pays ${money(higher)} a year more than billing here.` : `Billing pays ${money(-higher)} a year more than coding here, which is unusual.`}</p>
+      <p>Prices in {the} run {Math.abs(s.rpp - 100) < 1 ? 'close to the national average' : <>about <b>{Math.round(Math.abs(s.rpp - 100))}% {s.rpp > 100 ? 'above' : 'below'}</b> the national average</>}. After adjusting for that, a biller's pay feels like {money(s.bReal)}, number {bR} of 51, and a coder's feels like {money(s.cReal)}, number {cR} of 51.</p></div></div>
+    <p class="small srcn">Middle (median) yearly pay, May 2025. The black line is the U.S. middle. Biller figures cover billing clerks in every industry.</p>
+  </div></section>
+  <section class="band gold"><div class="in"><h2>How many jobs there are in {the}</h2>
+    <dl class="jobs">
+      <div><dt>Billing jobs now</dt><dd>{num(s.bemp)}</dd></div><div><dt>Billing openings a year</dt><dd>{num(s.bo)}</dd></div><div><dt>Billing growth to 2034</dt><dd>{pct(s.bg)}</dd></div>
+      <div><dt>Coding jobs now</dt><dd>{s.cemp ? num(s.cemp) : 'Not published'}</dd></div><div><dt>Coding openings a year</dt><dd>{s.co ? num(s.co) : 'Not published'}</dd></div><div><dt>Coding growth to 2034</dt><dd>{s.cg == null ? 'Not published' : pct(s.cg)}</dd></div>
+    </dl>
+    <p>{s.cg != null && <>Coding jobs in {the} are expected to grow {grows(s.cg, 7.1)} the country as a whole. </>}Billing jobs are expected to {s.bg > 2 ? 'grow' : s.bg < -1 ? 'shrink a little' : 'hold about steady'}{s.bg > 2 ? ', which beats the flat national picture' : ''}. Most openings come from people retiring or changing jobs, so a flat number still means hiring.</p>
+  </div></section>
+  {(cities.length > 0 || near.length > 0) && <section class="band"><div class="in">
+    {cities.length > 0 && <><h2>Cities</h2><ul class="links-grid">{cities.map((m) => <li><a href={`/schools/${byId(m.state).slug}/${m.slug}/`}><b>{m.name}</b><span>Billers earn {money(m.biller)}, coders {money(m.coder)}</span></a></li>)}</ul></>}
+    <h2 class="nb">Nearby states</h2><ul class="links-grid">{near.map((x: any) => <li><a href={`/schools/${x.slug}/`}><b>{x.name}</b><span>Billers earn {money(x.biller)}, coders {money(x.coder)}</span></a></li>)}</ul>
+  </div></section>}
+  <div class="band soft"><div class="in narrow"><Faq items={faqs} head={`Questions about ${the}`} /><Sources items={src} /></div></div>
+</Base>
+<style>
+  .gapd{margin-top:28px}
+  .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:36px 64px;align-items:start}.p{margin-top:30px}
+  .txt p+p,.txt h2+p{margin-top:16px}.txt .acts{margin-top:24px}.srcn{margin-top:26px}
+  .gold p{margin-top:24px;font-size:18px}
+  .jobs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 32px;margin:28px 0 0}.jobs dt{font-weight:600}.jobs dd{margin:2px 0 0;font:750 clamp(32px,4.6vw,56px)/1 var(--head)}
+  .nb{margin-top:52px}.nb:first-child{margin-top:0}
+  .narrow{display:grid;gap:44px;max-width:900px;margin-inline:auto}
+  @media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}.jobs{gap:22px 16px}}
+  @media(max-width:560px){.jobs{grid-template-columns:1fr 1fr}.jobs div:nth-child(3n){grid-column:1/-1}}
+</style>

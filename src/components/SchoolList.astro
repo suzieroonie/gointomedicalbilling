@@ -1,0 +1,60 @@
+---
+import { programs, price, TYPE, byId } from '../lib/data';
+const { list, showState = false, first = 12 } = Astro.props;
+const uid = 'sl';
+---
+<div class="sl" data-first={first}>
+  <form class="filters" aria-label="Filter schools">
+    <fieldset><legend>Show</legend>
+      <label><input type="checkbox" value="b" name="f" checked />Billing</label>
+      <label><input type="checkbox" value="c" name="f" checked />Coding</label>
+      <label><input type="checkbox" value="h" name="f" checked />Health information</label>
+    </fieldset>
+    <label class="field">Type<select name="t"><option value="">Any school</option><option value="public">Public colleges</option><option value="career">Career schools</option><option value="nonprofit">Nonprofit colleges</option></select></label>
+    <label class="field">Sort by<select name="s"><option value="g">Most graduates</option><option value="p">Lowest price</option><option value="n">Name</option></select></label>
+    <label class="chk"><input type="checkbox" name="o" />Online option only</label>
+  </form>
+  <p class="count" role="status" aria-live="polite"></p>
+  <ol>{list.map((s: any, i: number) => { const pr = price(s); return (
+    <li data-f={[...new Set(s.p.map((k: string) => k[0]))].join('')} data-t={s.t} data-o={s.o.length ? 1 : 0} data-p={s.whole ?? s.yr ?? 999999} data-g={s.g} data-n={s.n} hidden={i >= first}>
+      <div class="who"><h3>{s.n}</h3><p>{s.c}{showState && `, ${byId(s.s)?.name}`}. {TYPE[s.t]}.</p></div>
+      <ul>{programs(s).map((g) => <li><b>{g.field}</b> {g.awards}{g.online && <em>Online option</em>}</li>)}</ul>
+      <div class="cost"><strong>{pr[0]}</strong><span>{pr[1]}</span></div>
+      <div class="more">{s.g} graduate{s.g === 1 ? '' : 's'} in 2024–25{s.w && <><br /><a href={'https://' + s.w} rel="nofollow noopener">School website</a></>}</div>
+    </li>); })}</ol>
+  <button type="button" class="btn ghost all" hidden={list.length <= first}>Show all {list.length} schools</button>
+</div>
+<style>
+  .filters{display:flex;flex-wrap:wrap;gap:16px 26px;align-items:end;background:var(--pink-soft);border-radius:16px;padding:18px 20px}
+  fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center}legend{font-weight:700;padding:0;margin-bottom:2px}
+  fieldset label,.chk{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}input[type=checkbox]{width:21px;height:21px;accent-color:var(--red)}
+  .field{flex:0 1 190px}.field select{min-height:46px}
+  .count{margin:18px 0 8px;font-weight:700}
+  ol{list-style:none;margin:0;padding:0}
+  ol>li{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.5fr) minmax(0,.9fr) minmax(0,.8fr);gap:8px 26px;padding:20px 0;border-top:1.5px solid var(--rule)}
+  ol>li[hidden]{display:none}
+  .who p{color:var(--ink-2);font-size:16px;margin-top:4px}
+  ul{list-style:none;margin:0;padding:0;font-size:16px;line-height:1.42}ul li+li{margin-top:7px}ul b{display:block}
+  em{font-style:normal;font-size:14px;font-weight:700;color:var(--paid);margin-left:8px;white-space:nowrap}
+  .cost strong{display:block;font:700 25px/1.1 var(--head)}.cost span{font-size:15px;color:var(--ink-2);line-height:1.35;display:block;margin-top:3px}
+  .more{font-size:15px;color:var(--ink-2)}
+  .all{margin-top:18px}
+  @media(max-width:900px){ol>li{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.who{grid-column:1/-1}}
+  @media(max-width:520px){ol>li{grid-template-columns:minmax(0,1fr)}.filters .field{flex:1 1 100%}}
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('.sl').forEach((box) => {
+    const ol = box.querySelector('ol')!, items = [...ol.children] as HTMLElement[], f = box.querySelector('form')!, all = box.querySelector<HTMLButtonElement>('.all')!, st = box.querySelector('.count')!;
+    const first = +box.dataset.first!; let open = false;
+    const run = () => {
+      const d = new FormData(f), fs = d.getAll('f') as string[], t = d.get('t'), s = d.get('s'), o = d.get('o');
+      const ok = items.filter((i) => fs.some((x) => i.dataset.f!.includes(x)) && (!t || i.dataset.t === t) && (!o || i.dataset.o === '1'));
+      ok.sort((a, b) => s === 'p' ? +a.dataset.p! - +b.dataset.p! : s === 'n' ? a.dataset.n!.localeCompare(b.dataset.n!) : +b.dataset.g! - +a.dataset.g!);
+      items.forEach((i) => (i.hidden = true)); ok.forEach((i, k) => { ol.append(i); i.hidden = !open && k >= first; });
+      all.hidden = open || ok.length <= first; all.textContent = `Show all ${ok.length} schools`;
+      st.textContent = ok.length ? `${ok.length} school${ok.length === 1 ? '' : 's'}` : 'No schools match. Try turning a filter off.';
+    };
+    f.addEventListener('input', run); f.addEventListener('submit', (e) => e.preventDefault());
+    all.addEventListener('click', () => { open = true; run(); }); run();
+  });
+</script>

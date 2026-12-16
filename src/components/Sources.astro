@@ -1,0 +1,5 @@
+---
+const { items = [] } = Astro.props;
+---
+{items.length > 0 && <section><h2>Sources</h2><ul>{items.map((s: any) => <li><a href={s.u}>{s.t}</a></li>)}</ul><p class="small">Checked December 2026. Prices and rules change, so confirm with the source before you pay for anything.</p></section>}
+<style>h2{font-size:24px}ul{margin:10px 0 12px;padding-left:1.2em;font-size:16px}li{margin:5px 0}</style>

@@ -1,0 +1,36 @@
+---
+import Base from '../../../layouts/Base.astro'; import Top from '../../../components/Top.astro'; import Ads from '../../../components/Ads.astro'; import Faq from '../../../components/Faq.astro'; import Sources from '../../../components/Sources.astro'; import SchoolList from '../../../components/SchoolList.astro'; import PayBars from '../../../components/PayBars.astro'; import PriceNote from '../../../components/PriceNote.astro';
+import { metros, schools, us, money, num, gap, byId, list } from '../../../lib/data'; import { site } from '../../../config';
+export function getStaticPaths() { return metros.map((m) => ({ params: { state: byId(m.state).slug, city: m.slug }, props: { m } })); }
+const { m } = Astro.props; const s = byId(m.state);
+const L = schools.filter((x) => x.m === m.cbsa).sort((a, b) => b.g - a.g);
+const pub = L.filter((x) => x.t === 'public' && x.yr).sort((a, b) => a.yr - b.yr), whole = L.filter((x) => x.whole).sort((a, b) => a.whole - b.whole);
+const st = [...new Set(L.map((x) => x.s))].map((i) => byId(i as string).name);
+const bReal = m.rpp && Math.round(m.biller / m.rpp * 10) * 10, cReal = m.rpp && Math.round(m.coder / m.rpp * 10) * 10;
+const area = `the ${m.name} area`, pl = (n: number) => `${n} school${n === 1 ? '' : 's'}`;
+const faqs = [
+  { q: `What do medical billers earn in ${m.name}?`, a: `The middle pay for billing clerks in ${area} was ${money(m.biller)} a year in May 2025, ${gap(m.biller, us.biller)} the U.S. middle.` },
+  { q: `Which ${m.name} school costs the least?`, a: pub[0] ? `${pub[0].n} in ${pub[0].c} reported the lowest yearly price of the public colleges here, at ${money(pub[0].yr)} for local students in 2024–25. Ask about books and exam fees too.` : `None of the schools in ${area} is a public college with a published price, so ask each one for a written total and compare it with an online program.` },
+  { q: `Are there entry-level billing jobs in ${m.name}?`, a: `${num(m.bemp)} people work as billing clerks in ${area}. Search for patient registration, insurance verification and payment posting as well as medical biller, because those titles ask for less experience.` },
+];
+const url = `/schools/${s.slug}/${m.slug}/`;
+const schema = [{ '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], ['Schools', '/schools/'], [s.name, `/schools/${s.slug}/`], [m.name, url]].map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: site.url + u })) }];
+const others = metros.filter((x) => x !== m && x.states.some((a: string) => m.states.includes(a)));
+---
+<Base title={((t) => t.length > 50 ? t : t + ': Cost and Pay')(`Medical Billing and Coding Schools in ${m.name}`)} description={`${pl(L.length)} for medical billing and coding in ${area}, with prices, plus what billers and coders earn there.`} schema={schema}>
+  <Top crumbs={[['Schools', '/schools/'], [s.name, `/schools/${s.slug}/`], [m.name]]} h1={`Medical billing and coding schools in ${m.name}`} lead={`${pl(L.length)} in ${area} had graduates in this field last year. ${num(m.bemp + m.cemp)} people here already work as billing clerks or coders.`} />
+  <section class="band"><div class="in cols">
+    <div><h2>What the work pays here</h2><div class="pb"><PayBars max={Math.max(m.biller, m.coder) * 1.15} rows={[{ name: 'Medical billers', mid: m.biller, us: us.biller, kind: 'biller' }, { name: 'Medical coders', mid: m.coder, us: us.coder, kind: 'coder' }]} /></div><p class="small">Middle (median) yearly pay, May 2025. The black line is the U.S. middle.</p></div>
+    <div class="txt"><p>Billers in {area} earn {gap(m.biller, us.biller)} the U.S. middle. Coders earn {gap(m.coder, us.coder)} it. Statewide, {s.name} billers earn {money(s.biller)} and coders earn {money(s.coder)}.</p>
+      {m.rpp && <p>Living costs here run {Math.abs(m.rpp - 100) < 1 ? 'close to the national average' : `about ${Math.round(Math.abs(m.rpp - 100))}% ${m.rpp > 100 ? 'above' : 'below'} the national average`}, so a biller's pay feels like <b>{money(bReal)}</b> and a coder's feels like <b>{money(cReal)}</b>.</p>}
+      {pub[0] && <p>{pub[0].n} is the cheapest public option on this page, at {money(pub[0].yr)} a year for local students.{whole[0] && <> {whole[0].n} charges {money(whole[0].whole)} for its whole program.</>}</p>}</div>
+  </div></section>
+  <section class="band soft"><div class="in"><h2>{L.length === 1 ? 'The school here' : 'Schools here'}</h2>{st.length > 1 && <p class="lead">This area covers parts of {list(st)}.</p>}<div class="gapd"><SchoolList list={L} showState={st.length > 1} /></div><PriceNote /></div></section>
+  <section class="band"><div class="in cols"><Ads place={m.name} /><div><h2>Look wider</h2><ul class="links-grid"><li><a href={`/schools/${s.slug}/`}><b>All of {s.name}</b><span>Every school, job growth and pay range</span></a></li><li><a href="/schools/online/"><b>Online schools</b><span>Schools that report a distance option</span></a></li>{others.slice(0, 4).map((o) => <li><a href={`/schools/${byId(o.state).slug}/${o.slug}/`}><b>{o.name}</b><span>Billers earn {money(o.biller)}</span></a></li>)}</ul></div></div></section>
+  <div class="band soft"><div class="in narrow"><Faq items={faqs} /><Sources items={[{ t: 'U.S. Bureau of Labor Statistics, metro area wages, May 2025', u: 'https://www.bls.gov/oes/' }, { t: 'U.S. Department of Education, IPEDS, 2024–25', u: 'https://nces.ed.gov/ipeds/' }, ...(m.rpp ? [{ t: 'U.S. Bureau of Economic Analysis, metro price levels, 2025', u: 'https://fred.stlouisfed.org/series/RPPALL' + m.cbsa }] : [])]} /></div></div>
+</Base>
+<style>
+  .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px 64px;align-items:start}.pb{margin:26px 0 22px}
+  .txt{font-size:19px}.txt p+p{margin-top:16px}.gapd{margin-top:28px}.narrow{display:grid;gap:44px;max-width:900px;margin-inline:auto}
+  @media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+</style>

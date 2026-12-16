@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro'; import Top from '../../components/Top.astro'; import Ads from '../../components/Ads.astro'; import { inCol } from '../../lib/pages';
+const P = await inCol('careers');
+const G = [['First jobs', 'You can apply for these with a diploma and some customer service.', 'a'], ['The main jobs', 'Most need a certificate, a certification or time in a first job.', 'b'], ['Where you can go next', 'These ask for experience. They\'re worth knowing about before you start.', 'c']];
+---
+<Base title="Medical Billing and Coding Jobs: What Each One Is Like" description="Eleven medical billing and coding jobs explained, from first jobs with no experience to auditing and management.">
+  <Top crumbs={[['Jobs']]} h1="Jobs in medical billing and coding" lead="Start at the bottom step, and look up. Each guide covers the day-to-day work, how to get in and where it leads." />
+  <section class="band"><div class="in st">{G.map(([g, d, c]) => <div class={c}><h2>{g}</h2><p>{d}</p><ul>{P.filter((p) => p.group === g).map((p) => <li><a href={p.url}><b>{p.short}</b><span>{p.blurb}</span></a></li>)}</ul></div>)}</div></section>
+  <section class="band soft"><div class="in"><Ads /></div></section>
+</Base>
+<style>
+  .st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:end}.st>div{border-radius:20px;padding:26px 26px 14px}
+  .a{background:var(--pink)}.b{background:var(--gold);padding-bottom:60px!important}.c{background:var(--plum);color:#fff;padding-bottom:110px!important}
+  h2{font-size:30px}p{margin-top:8px}ul{list-style:none;margin:18px 0 0;padding:0}li{border-top:1.5px solid rgb(46 16 36/.22)}.c li{border-color:rgb(255 255 255/.28)}
+  a{display:block;padding:13px 0;text-decoration:none;color:inherit}b{display:block;font:650 20px/1.2 var(--head)}a:hover b{text-decoration:underline}span{font-size:16px}
+  @media(max-width:900px){.st{grid-template-columns:minmax(0,1fr)}.st>div{padding-bottom:14px!important}}
+</style>

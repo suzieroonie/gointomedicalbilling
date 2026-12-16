@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro'; import Top from '../components/Top.astro'; import Ads from '../components/Ads.astro'; import PriceNote from '../components/PriceNote.astro';
+import { schools, states, programs, price, TYPE } from '../lib/data';
+const data = schools.map((s) => [s.u, s.n, s.c, s.s, TYPE[s.t], programs(s).map((p) => `${p.field}: ${p.awards}`).join(' · '), price(s).join(' '), s.o.length ? 'Yes, for at least one' : 'None reported', s.g, s.w, s.bk ?? 0]);
+const pick = ['NJ', 'NJ', 'NJ'].map((st, i) => schools.filter((s) => s.s === st)[i].u);
+---
+<Base title="Compare Medical Billing and Coding Schools Side by Side" description="Put up to three medical billing and coding schools side by side and compare price, programs, online options and graduates.">
+  <Top crumbs={[['Schools', '/schools/'], ['Compare']]} h1="Compare three schools side by side" lead="Pick a state, then a school, in each column. The facts are the same ones we show on every state page." />
+  <section class="band"><div class="in"><div class="g" id="g">{[0, 1, 2].map((i) => <div class="col"><label class="field">State<select data-i={i} class="s">{states.filter((s) => schools.some((x) => x.s === s.id)).map((s) => <option value={s.id} selected={s.id === 'NJ'}>{s.name}</option>)}</select></label><label class="field">School<select data-i={i} class="n"></select></label><div class="card"></div></div>)}</div><PriceNote />
+    <h2 class="q">Then ask each school the things no database knows</h2><ul class="links-grid ask">{['How many of last year\'s students finished?','How many passed a certification exam on the first try?','How many found billing or coding jobs, and who hired them?','What is the total price with books, fees and the exam?','Do credits transfer if I want a degree later?','Who helps me find my first job?'].map((t) => <li>{t}</li>)}</ul></div></section>
+  <section class="band soft"><div class="in"><Ads head="Schools enrolling now" /></div></section>
+</Base>
+<script type="application/json" id="cs" set:html={JSON.stringify(data).replace(/</g, '\\u003c')}></script>
+<script type="application/json" id="cp" set:html={JSON.stringify(pick)}></script>
+<style is:global>
+  .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}.col{display:grid;gap:12px;align-content:start}
+  .col .card{border:1.5px solid var(--red);margin-top:10px}.col .card h2{font-size:23px;padding:16px;background:var(--pink);min-height:86px}.col .card p{padding:9px 16px 12px;border-top:1.5px solid var(--red);min-height:78px}.col .card small{display:block;font-size:14px;color:var(--red-deep)}.col .card b{font:700 17px/1.35 var(--typed);overflow-wrap:anywhere}
+  .q{margin-top:56px}.ask li{padding:16px 0;font-weight:600;font-size:18px}
+  @media(max-width:760px){.g{grid-template-columns:minmax(0,1fr);gap:40px}.col .card h2,.col .card p{min-height:0}}
+</style>
+<script>
+  const D = JSON.parse(document.getElementById('cs')!.textContent!) as any[], pick = JSON.parse(document.getElementById('cp')!.textContent!) as string[];
+  const S = [...document.querySelectorAll<HTMLSelectElement>('.s')], N = [...document.querySelectorAll<HTMLSelectElement>('.n')], C = [...document.querySelectorAll<HTMLElement>('.card')];
+  try { const s = JSON.parse(localStorage.getItem('gimb-cmp') || 'null'); if (Array.isArray(s) && s.every((u) => D.some((d) => d[0] === u))) pick.splice(0, 3, ...s); } catch {}
+  const fill = (i: number) => { N[i].replaceChildren(...D.filter((d) => d[3] === S[i].value).sort((a, b) => a[1].localeCompare(b[1])).map((d) => new Option(d[1], d[0]))); };
+  const draw = (i: number) => {
+    const d = D.find((x) => x[0] === N[i].value); C[i].replaceChildren(); const h = document.createElement('h2'); h.textContent = d[1]; C[i].append(h);
+    ([['Where', `${d[2]}, ${d[3]}`], ['Type', d[4]], ['Tuition and fees', d[6]], ['Books and supplies a year', d[10] ? '$' + d[10].toLocaleString('en-US') : 'Ask the school'], ['Programs', d[5]], ['Online option', d[7]], ['Graduates in 2024–25', String(d[8])]] as [string, string][]).forEach(([k, v]) => { const p = document.createElement('p'), s = document.createElement('small'), b = document.createElement('b'); s.textContent = k; b.textContent = v; p.append(s, b); C[i].append(p); });
+    try { localStorage.setItem('gimb-cmp', JSON.stringify(N.map((n) => n.value))); } catch {}
+  };
+  [0, 1, 2].forEach((i) => { S[i].value = D.find((d) => d[0] === pick[i])[3]; fill(i); N[i].value = pick[i]; S[i].addEventListener('change', () => { fill(i); draw(i); }); N[i].addEventListener('change', () => draw(i)); });
+  [0, 1, 2].forEach(draw);
+</script>

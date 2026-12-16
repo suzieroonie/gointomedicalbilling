@@ -1,0 +1,28 @@
+---
+const steps = [
+  ['Check the insurance','Before the visit, someone confirms the plan is active and what it covers.',true],
+  ['The patient is seen','The doctor or nurse writes down what happened and why.',false],
+  ['The visit becomes codes','A coder turns those notes into standard codes insurers understand.',false],
+  ['The claim goes out','The biller checks every detail and sends it to the insurer.',true],
+  ['Paid, or denied','If it\'s denied, the biller finds out why, fixes it and explains the bill to the patient.',true],
+];
+---
+<section class="band line">
+  <div class="in">
+    <h2>Every doctor visit turns into paperwork. Billers make sure it gets paid.</h2>
+    <p class="lead">Follow one visit from start to finish. The gold stops are yours.</p>
+    <ol>{steps.map(([t,d,you]) => <li class={you ? 'you' : ''}><h3>{t}</h3><p>{d}</p></li>)}</ol>
+  </div>
+</section>
+<style>
+  .line{background:var(--plum);color:#fff}.lead{color:#f0d6e6}
+  ol{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+  li{position:relative;padding:44px 22px 0 0}
+  li::before{content:'';position:absolute;top:11px;left:0;right:0;height:6px;background:#8a5a7c}
+  li:last-child::before{right:auto;width:28px}
+  li::after{content:'';position:absolute;top:0;left:0;width:28px;height:28px;border-radius:50%;background:var(--plum);border:6px solid #c79ab8}
+  .you::after{background:var(--gold);border-color:var(--gold)}
+  .you h3{color:var(--gold)}
+  li p{margin-top:8px;font-size:16px;color:#f0d6e6}
+  @media(max-width:860px){ol{grid-template-columns:minmax(0,1fr);margin-top:32px}li{padding:0 0 28px 48px}li::before,li:last-child::before{top:0;bottom:0;left:11px;right:auto;width:6px;height:auto}li:last-child::before{bottom:auto;height:20px}}
+</style>

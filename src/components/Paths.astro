@@ -1,0 +1,33 @@
+---
+const { plain = false } = Astro.props;
+const paths = [
+  { t:'Learn on the job', u:'on-the-job', w:4, time:'Start now', get:'A paycheck and real experience', best:'You need income first. Begin at a clinic front desk or in patient registration, then ask to move into billing.', watch:'Fewer openings, and you may hit a ceiling without a certificate.' },
+  { t:'Earn a certificate', u:'certificate', w:25, time:'Often under a year', get:'Training for a beginner exam', best:'You want the shortest route that employers recognize. This is how most people start.', watch:'Prices vary wildly for similar classes. Check your community college first.' },
+  { t:'Get an associate degree', u:'associate-degree', w:50, time:'About 2 years', get:'A degree and more kinds of jobs', best:'You want financial aid, hospital jobs or a head start on a bachelor\'s.', watch:'Make sure the credits transfer before you enroll.' },
+  { t:'Go for a bachelor\'s', u:'bachelors-degree', w:100, time:'About 4 years', get:'A way into management', best:'You want to run a billing or health records department one day.', watch:'It\'s rarely needed for a first job. Many people add it later while working.' },
+];
+---
+<section id="paths" class="band">
+  <div class="in">
+    {plain ? <h2>How long each one takes</h2> : <h2>Four ways in. You can start with one and add another later.</h2>}
+    <div class="scale" aria-hidden="true"><span>Today</span><span>1 year</span><span>2 years</span><span>3 years</span><span>4 years</span></div>
+    {paths.map((p) => (
+      <article>
+        <div class="track"><div class="bar" style={`width:${p.w}%`}></div></div>
+        <h3><a href={`/paths/${p.u}/`}>{p.t}</a></h3><p class="time">{p.time}</p>
+        <dl><div><dt>You finish with</dt><dd>{p.get}</dd></div><div><dt>Best if</dt><dd>{p.best}</dd></div><div><dt>Watch out</dt><dd>{p.watch}</dd></div></dl>
+      </article>
+    ))}
+  </div>
+</section>
+<style>
+  #paths{background:var(--pink)}
+  .scale{display:flex;justify-content:space-between;margin-top:36px;font-size:15px;font-weight:600;color:var(--red-deep)}
+  article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);grid-template-rows:auto auto 1fr;gap:2px 32px;padding-bottom:30px;margin-top:10px}
+  .track{grid-column:1/-1;background:#fff;border-radius:8px;height:18px;margin-bottom:14px;overflow:hidden}
+  .bar{height:100%;min-width:18px;background:var(--red);border-radius:8px}
+  h3{font-size:25px}.time{grid-column:1;font-weight:700;color:var(--red-deep)}
+  dl{grid-column:2;grid-row:2/4;margin:0;display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.2fr) minmax(0,1fr);gap:8px 28px}
+  dt{font-size:15px;color:var(--ink-2)}dd{margin:2px 0 0;line-height:1.42}
+  @media(max-width:860px){article{grid-template-columns:minmax(0,1fr)}dl{grid-column:1;grid-row:auto;grid-template-columns:minmax(0,1fr);margin-top:10px}.scale span:nth-child(even){display:none}}
+</style>

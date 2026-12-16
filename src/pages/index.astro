@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import TryTheJob from '../components/TryTheJob.astro';
+import ClaimLine from '../components/ClaimLine.astro';
+import Fit from '../components/Fit.astro';
+import Paths from '../components/Paths.astro';
+import Pay from '../components/Pay.astro';
+import Schools from '../components/Schools.astro';
+import Exams from '../components/Exams.astro';
+import Starter from '../components/Starter.astro';
+---
+<Base title="How to Get Into Medical Billing and Coding | Go Into Medical Billing" description="New to medical billing? Try the job for yourself, then compare training paths, pay in your state, schools and beginner exams.">
+  <section class="hero">
+    <div class="in">
+      <div class="copy">
+        <h1>Work in health care without touching a patient.</h1>
+        <p>Medical billers get clinics paid and keep patients from being charged by mistake. You don't need a degree to begin, and you can try the work right here.</p>
+        <p class="cta"><a class="btn" href="/find-my-path/">Find my path</a><a class="btn ghost" href="/what-is-medical-billing/">What do billers do?</a></p>
+      </div>
+      <TryTheJob />
+    </div>
+  </section>
+  <ClaimLine /><Fit /><Paths /><Pay /><Schools /><Exams /><Starter />
+</Base>
+<style>
+  .hero{background:var(--pink);padding:clamp(30px,4.4vw,64px) max(5vw,18px) clamp(44px,5vw,72px)}
+  .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:32px 60px;align-items:center}
+  .copy p{font-size:20px;margin-top:20px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px!important}.cta .btn{font-size:17px}
+  @media(max-width:980px){.in{grid-template-columns:minmax(0,1fr)}.copy p{margin-top:14px;font-size:18px}.cta{margin-top:18px!important}}
+</style>

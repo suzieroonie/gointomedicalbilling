@@ -1,0 +1,21 @@
+---
+// Low, middle and high pay for both jobs, on one scale, with the U.S. middle marked.
+import { us, money } from '../lib/data';
+const { rows, max: m } = Astro.props; // [{name, lo, mid, hi, us, kind}]
+const max = m ?? Math.max(...rows.map((r: any) => r.hi ?? r.mid * 1.25)) * 1.06;
+const w = (v: number) => `${(v / max) * 100}%`;
+---
+<div class="bars">{rows.map((r: any) => <div class:list={['r', r.kind]}>
+  <p><b>{r.name}</b> <strong>{money(r.mid)}</strong></p>
+  <div class="t">{r.lo && <i style={`left:${w(r.lo)};width:${w(r.hi - r.lo)}`}></i>}<u style={`left:${w(r.mid)}`}></u>{r.us && <s style={`left:${w(r.us)}`}></s>}</div>
+  {r.lo && <p class="ends">Lowest-paid tenth earn under {money(r.lo)}. Highest-paid tenth earn over {money(r.hi)}.</p>}
+</div>)}</div>
+<style>
+  .r+.r{margin-top:26px}.r p:first-child{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:18px}
+  strong{font:750 clamp(34px,4.4vw,50px)/1 var(--head);color:var(--red)}.coder strong{color:var(--plum)}
+  .t{position:relative;height:24px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--rule);border-radius:8px;margin-top:8px}
+  i{position:absolute;top:0;bottom:0;background:var(--red);border-radius:8px;opacity:.35}.coder i{background:var(--plum)}
+  u{position:absolute;top:0;bottom:0;width:10px;margin-left:-5px;background:var(--red);border-radius:4px}.coder u{background:var(--plum)}
+  s{position:absolute;top:-6px;bottom:-6px;width:3px;background:#000}
+  .ends{font-size:15px;color:var(--ink-2);margin-top:8px}
+</style>

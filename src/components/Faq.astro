@@ -1,0 +1,11 @@
+---
+const { items = [], head = 'Common questions' } = Astro.props;
+---
+{items.length > 0 && <section class="faq"><h2>{head}</h2>{items.map((f: any) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</section>}
+<style>
+  h2{font-size:clamp(27px,3vw,36px);margin-bottom:18px}
+  details{border-bottom:1.5px solid var(--rule)}details:first-of-type{border-top:1.5px solid var(--rule)}
+  summary{font:650 20px/1.25 var(--head);padding:17px 36px 17px 0;cursor:pointer;list-style:none;position:relative}summary::-webkit-details-marker{display:none}
+  summary::after{content:'';position:absolute;right:6px;top:21px;width:10px;height:10px;border:solid var(--red);border-width:0 3px 3px 0;transform:rotate(45deg)}
+  details[open] summary::after{transform:rotate(225deg);top:27px}details p{padding-bottom:20px;color:var(--ink-2)}
+</style>

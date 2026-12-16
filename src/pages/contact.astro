@@ -1,0 +1,8 @@
+---
+import Plain from '../layouts/Plain.astro'; import { site } from '../config';
+---
+<Plain crumb="Contact" title="Contact Go Into Medical Billing" description="How to report a mistake, ask a question or suggest a topic." h1="Get in touch" lead="Tell us about a mistake, ask a question or suggest something we should cover.">
+  {site.email ? <p>Email <a href={`mailto:${site.email}`}>{site.email}</a>. We read everything.</p> : <p>Our contact address will be here before the site opens.</p>}
+  <h2>Please don't send us</h2><ul><li>Medical records or bills with names on them</li><li>Social Security numbers, bank details or FAFSA passwords</li></ul>
+  <h2>If you're contacting a school</h2><p>We're not a school and we can't see your application. For classes, aid or enrollment, contact the school directly.</p>
+</Plain>

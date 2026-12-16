@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro'; import Top from '../../components/Top.astro'; import Ads from '../../components/Ads.astro'; import Faq from '../../components/Faq.astro'; import SchoolList from '../../components/SchoolList.astro'; import PriceNote from '../../components/PriceNote.astro';
+import { schools } from '../../lib/data';
+const L = schools.filter((s) => s.o.length).sort((a, b) => b.g - a.g);
+const pub = L.filter((s) => s.t === 'public').length;
+const faqs = [
+  { q: 'Can you do the whole thing online?', a: 'Often, yes. Billing and coding is desk work, so it teaches well on a screen. Ask whether any part has to be done in person, such as a proctored exam or a work placement.' },
+  { q: 'Do employers mind an online certificate?', a: 'They mostly care about two things: whether the school is accredited and whether you passed a certification exam. A diploma rarely says how you took the classes.' },
+  { q: 'Does an online school have to accept my state?', a: 'Yes, and not every school accepts every state. Check before you apply, especially if you might move partway through.' },
+  { q: 'Can I get financial aid for an online program?', a: 'You can if the school takes part in federal aid and the program qualifies. Ask for the school\'s federal school code. If it doesn\'t have one, federal grants and loans are off the table.' },
+];
+---
+<Base title="Online Medical Billing and Coding Schools | Go Into Medical Billing" description={`${L.length} schools with online medical billing and coding classes, with prices and program types.`}>
+  <Top crumbs={[['Schools', '/schools/'], ['Online']]} h1="Online medical billing and coding schools" lead={`${L.length} schools told the Department of Education they offer at least one of these programs at a distance. ${pub} of them are public colleges, which usually cost the least.`} />
+  <section class="band"><div class="in"><h2>Before you pick one</h2><ul class="ck"><li>Public colleges often charge out-of-state students more, even online. Start with the ones in your own state.</li><li>"Self-paced" only works if you'll actually sit down to it. If you need a push, look for set class times.</li><li>Ask how you get help at 9 p.m. when you're stuck on a claim.</li><li>Make sure the price covers code books. They're a real expense, and they change every year.</li></ul></div></section>
+  <section class="band soft"><div class="in"><h2>The list</h2><div class="gapd"><SchoolList list={L} showState first={15} /></div><PriceNote /></div></section>
+  <section class="band"><div class="in cols"><Ads head="Online schools enrolling now" /><Faq items={faqs} /></div></section>
+</Base>
+<style>.gapd{margin-top:28px}.ck{columns:2 320px;column-gap:48px;padding-left:1.2em;margin:22px 0 0;font-size:18px}.ck li{break-inside:avoid;padding-bottom:14px}.ck li::marker{color:var(--red)}.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 64px;align-items:start}@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}</style>

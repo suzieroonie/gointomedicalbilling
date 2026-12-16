@@ -1,0 +1,21 @@
+---
+import Ads from './Ads.astro'; import { states, schools } from '../lib/data';
+const ask = ['What will I pay in total, with books, fees and the exam?','Which exam does this prepare me for, and is the fee included?','How many students finish, and how many pass on the first try?','Can I talk to someone who graduated last year?','Will you help me find a first job, and what does that help look like?','Do the credits transfer if I want a degree later?'];
+---
+<section id="schools" class="band">
+  <div class="in">
+    <h2>Find a school, then make it earn your money.</h2>
+    <p class="lead">We list {schools.length} schools from government records, with prices. They don't pay to be there.</p>
+    <form id="s-go"><label class="field">Your state<select id="s-st">{states.map((s) => <option value={`/schools/${s.slug}/`}>{s.name}</option>)}</select></label><button class="btn">Show schools</button><a class="btn ghost" href="/schools/online/">Online schools</a></form>
+    <div class="cols"><Ads />
+      <div class="ask"><h3>Ask every school these six things</h3><ol>{ask.map((q) => <li>{q}</li>)}</ol><p>If a school won't answer the first three in writing, keep looking.</p></div>
+    </div>
+  </div>
+</section>
+<style>
+  #schools{background:var(--pink-soft)}form{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-top:24px}.field{flex:0 1 300px}.btn{min-height:50px}
+  .cols{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:28px 48px;margin-top:34px}.cols>:only-child{grid-column:1/-1}
+  .ask{align-self:start}.ask ol{margin:14px 0;padding-left:24px;display:grid;gap:12px}.ask li::marker{font:700 18px var(--head);color:var(--red)}.ask>p{font-weight:700}
+  @media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script>document.getElementById('s-go')!.addEventListener('submit', (e) => { e.preventDefault(); location.href = (document.getElementById('s-st') as HTMLSelectElement).value; });</script>

@@ -1,0 +1,53 @@
+---
+import pay from '../data/pay.json';
+const top = [...pay.states].sort((a,b) => b.biller - a.biller).slice(0,6);
+const money = (n) => '$' + n.toLocaleString('en-US');
+---
+<section id="pay" class="band">
+  <div class="in">
+    <div class="head"><h2>What does it pay where you live?</h2>
+      <label for="p-state">Your state<select id="p-state">{pay.states.map((s) => <option value={s.id} selected={s.id==='TX'}>{s.name}</option>)}</select></label></div>
+    <div class="cols">
+      <div class="now" aria-live="polite">
+        <div class="r"><p>Billers in <span class="p-n">Texas</span></p><strong id="p-b"></strong><div class="t"><i id="p-bb"></i><u style={`left:${pay.us.biller/750}%`}></u></div><p class="d" id="p-bd"></p></div>
+        <div class="r c"><p>Coders in <span class="p-n">Texas</span></p><strong id="p-c"></strong><div class="t"><i id="p-cb"></i><u style={`left:${pay.us.coder/750}%`}></u></div><p class="d" id="p-cd"></p></div>
+        <p class="acts"><a class="btn ghost" id="p-go" href="/schools/texas/">Schools and jobs in <span class="p-n" style="margin-left:.3em">Texas</span></a></p>
+      </div>
+      <div class="top"><h3>Where billers earn the most</h3><ol>{top.map((s) => <li><span>{s.name}</span><b>{money(s.biller)}</b></li>)}</ol><p>High pay often comes with high rent. Our <a href="/pay/">full pay page</a> shows what each paycheck is worth after living costs.</p></div>
+    </div>
+    <p class="small src">Middle (median) yearly pay, May 2025, from the <a href="https://www.bls.gov/oes/">U.S. Bureau of Labor Statistics</a>. Biller figures include billing clerks in every industry, because the government doesn't count medical billers separately. Beginners usually earn less than the middle. The black line marks the U.S. figure.</p>
+  </div>
+</section>
+<script type="application/json" id="p-data" set:html={JSON.stringify(pay)}></script>
+<style>
+  .head{display:flex;justify-content:space-between;align-items:end;gap:20px 40px;flex-wrap:wrap}
+  label{font-weight:700;display:grid;gap:6px}
+  select{min-height:52px;min-width:260px;border:2px solid var(--ink);border-radius:12px;background:#fff;padding:0 14px;font-size:18px}
+  .cols{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px 56px;margin-top:36px}
+  .r+.r{margin-top:30px}.r>p:first-child{font-weight:700;font-size:19px}
+  strong{display:block;font:750 clamp(50px,7vw,88px)/1 var(--head);color:var(--red);letter-spacing:-.02em;margin:2px 0 12px}
+  .c strong{color:var(--plum)}
+  .t{position:relative;height:22px;background:var(--pink);border-radius:8px}
+  .t i{display:block;height:100%;background:var(--red);border-radius:8px;transition:width .35s}.c .t i{background:var(--plum)}
+  .t u{position:absolute;top:-6px;bottom:-6px;width:4px;background:#000;box-shadow:0 0 0 2px #fff}
+  .d{margin-top:10px;color:var(--ink-2)}
+  .top{background:var(--gold);border-radius:18px;padding:26px 28px;align-self:start}
+  ol{list-style:none;padding:0;margin:12px 0 16px}li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1.5px solid rgb(46 16 36/.2)}
+  .src{margin-top:26px;max-width:86ch}
+  @media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}label,select{width:100%}}
+</style>
+<script>
+  const d = JSON.parse(document.getElementById('p-data')!.textContent!), $ = (i: string) => document.getElementById(i)!;
+  const sel = $('p-state') as HTMLSelectElement, m = (n: number) => '$' + n.toLocaleString('en-US');
+  const cmp = (v: number, u: number) => v === u ? 'Same as the U.S. middle' : `${m(Math.abs(v - u))} ${v > u ? 'above' : 'below'} the U.S. middle of ${m(u)}`;
+  const draw = () => {
+    const s = d.states.find((x: any) => x.id === sel.value);
+    document.querySelectorAll('.p-n').forEach((e) => (e.textContent = s.name));
+    ($('p-go') as HTMLAnchorElement).href = ($('p-go') as HTMLAnchorElement).getAttribute('href')!.replace(/schools\/[^/]+/, 'schools/' + s.slug); $('p-b').textContent = m(s.biller); $('p-c').textContent = m(s.coder);
+    $('p-bb').style.width = s.biller / 750 + '%'; $('p-cb').style.width = s.coder / 750 + '%';
+    $('p-bd').textContent = cmp(s.biller, d.us.biller); $('p-cd').textContent = cmp(s.coder, d.us.coder);
+    try { localStorage.setItem('gimb-state', s.id); } catch {}
+  };
+  try { const k = localStorage.getItem('gimb-state'); if (k && d.states.some((x: any) => x.id === k)) sel.value = k; } catch {}
+  sel.onchange = draw; draw();
+</script>

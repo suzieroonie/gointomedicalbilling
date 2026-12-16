@@ -1,0 +1,32 @@
+---
+// The sponsored school listing. Shows the ESYOH widget once it's live, and a marked sample until launch.
+import { esyoh } from '../config';
+const { head = 'Schools enrolling now', side = false, place = '' } = Astro.props;
+const sample = [
+  ['Online billing and coding certificate',['Self-paced classes','Exam prep included','New students every month']],
+  ['Associate degree in health information',['Online or evenings','Financial aid for those who qualify','Career coaching']],
+  ['Billing certificate on campus',['Practice on real billing software','Small classes','Day or evening']],
+];
+const rows = side ? sample.slice(0, 1) : sample;
+---
+{esyoh.live ? <div class="esyoh-slot" data-pixel={esyoh.pixelId} data-widget={esyoh.widgetId}></div> : esyoh.showSample && (
+<aside class:list={['ad', { side }]} aria-label="Sponsored schools">
+  <p class="tag"><b>Sponsored</b> Schools pay to be listed here.</p>
+  <h2>{head}{place && ` near ${place}`}</h2>
+  {rows.map(([t, b]: any, i) => <div class="row"><div class="logo">Logo</div><div><h3>Sample School {i + 1}</h3><p>{t}</p><ul>{b.map((x: string) => <li>{x}</li>)}</ul></div><button type="button" class="btn ad-b">Request info</button></div>)}
+  <p class="small" role="status">Sample layout. Real schools appear here after ESYOH approval.</p>
+</aside>)}
+<style>
+  .ad{background:#fff;border:1.5px solid var(--rule);border-radius:18px;padding:20px 22px}
+  .tag{font-size:15px;color:var(--ink-2)}.tag b{color:var(--ink);background:var(--gold);border-radius:6px;padding:2px 8px;margin-right:6px}
+  h2{font-size:27px;margin:12px 0 4px}
+  .row{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:6px 18px;align-items:center;padding:18px 0;border-bottom:1.5px solid var(--rule)}
+  .logo{height:62px;border:2px dashed var(--rule);border-radius:10px;display:grid;place-items:center;font-size:14px;color:var(--ink-2)}
+  ul{margin:6px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:2px 18px;font-size:15px;color:var(--ink-2)}
+  .small{margin-top:12px}
+  .side h2{font-size:23px}.side .row{grid-template-columns:64px minmax(0,1fr)}.side .logo{height:54px}.side .btn{grid-column:1/-1;margin-top:8px}.side ul{display:block}
+  @media(max-width:560px){.row{grid-template-columns:64px minmax(0,1fr)}.logo{height:54px}.row .btn{grid-column:1/-1;margin-top:8px}}
+</style>
+<script>
+  document.querySelectorAll('.ad-b').forEach((b) => b.addEventListener('click', () => { b.closest('.ad')!.querySelector('[role=status]')!.textContent = 'This is a sample, so nothing was sent.'; }));
+</script>

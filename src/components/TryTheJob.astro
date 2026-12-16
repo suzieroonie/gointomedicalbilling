@@ -1,0 +1,126 @@
+---
+// The signature tool. All patients, insurers and amounts are made up.
+---
+<section id="try" class="game" aria-labelledby="g-h">
+  <div class="top"><h2 id="g-h">Try the job</h2><p class="prog" id="g-prog">Claim 1 of 3</p></div>
+  <div id="g-body">
+    <p class="denied"><b>Denied</b><span id="g-why">"We can't find a member with this ID."</span></p>
+    <p class="ask" id="g-ask">Compare the two. Tap the line on the claim that's wrong.</p>
+    <div class="desk">
+      <div class="proof" id="g-proof"></div>
+      <div class="claim"><h3>The claim you sent</h3><div id="g-fields"></div></div>
+    </div>
+  </div>
+  <div class="say" id="g-say" role="status" aria-live="polite"></div>
+  <div class="opts" id="g-opts"></div>
+  <p class="note">Practice only. The people, plans and amounts are made up.</p>
+</section>
+
+<style is:global>
+  .game{background:#fff;border-radius:20px;padding:clamp(16px,2.2vw,26px);box-shadow:0 2px 0 var(--rule),0 22px 50px -22px rgb(110 30 10/.45);container-type:inline-size;scroll-margin-top:84px}
+  .game .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+  .game h2{font-size:27px}.game .prog{font-weight:700;color:var(--red-deep)}
+  .game .denied{display:flex;gap:12px;align-items:center;margin-top:12px;font-size:17px;max-width:none}
+  .game .denied b{flex:none;font:800 18px var(--head);color:var(--red);border:3px solid var(--red);border-radius:7px;padding:2px 10px;transform:rotate(-4deg)}
+  .game .ask{margin-top:12px;font-weight:700}
+  .game .desk{display:grid;gap:12px;margin-top:12px}
+  .game .proof,.game .claim{border-radius:12px;overflow:hidden}
+  .game .proof{background:var(--plum);color:#fff;padding:14px 16px;align-self:start}
+  .game .proof h3,.game .claim h3{font-size:16px}
+  .game .proof dl{margin:10px 0 0;display:grid;gap:8px}
+  .game .proof dt{font-size:14px;color:#e6c6da}.game .proof dd{margin:0;font:700 17px/1.25 var(--typed)}
+  .game .proof p{margin-top:10px;font:400 16.5px/1.45 var(--typed)}
+  .game .claim{border:1.5px solid var(--red)}
+  .game .claim h3{color:var(--red-deep);padding:10px 14px;background:var(--pink-soft);border-bottom:1.5px solid var(--red)}
+  .game .f{display:block;width:100%;min-height:44px;text-align:start;background:#fff;border:0;border-bottom:1px solid var(--rule);padding:6px 14px 5px;cursor:pointer}
+  .game .f:last-child{border:0}
+  .game .f span{display:block;font-size:14px;color:var(--red-deep);line-height:1.2}
+  .game .f b{font:700 17px/1.25 var(--typed)}
+  .game .f:hover:not(:disabled){background:var(--pink)}
+  .game .f:focus-visible{outline-offset:-3px}
+  .game .f:disabled{cursor:default;color:inherit}
+  .game .f.ok{opacity:.5}.game .f.hit{background:var(--gold);opacity:1}
+  .game .f.fixed{background:#d9f2e6}
+  .game .say{margin-top:12px}.game .say:empty{display:none}
+  .game .say p{background:var(--pink);border-radius:12px;padding:11px 14px;max-width:none}
+  .game .say.good p{background:#d9f2e6}
+  .game .opts{display:grid;gap:8px;margin-top:10px}.game .opts:empty{display:none}
+  .game .o{min-height:46px;text-align:start;border:2px solid var(--ink);background:#fff;border-radius:12px;padding:9px 14px;font-weight:600;line-height:1.3;cursor:pointer}
+  .game .o:hover:not(:disabled){background:var(--ink);color:#fff}
+  .game .o:disabled{opacity:.45;cursor:default}
+  .game .o.next{background:var(--red);border-color:var(--red);color:#fff;text-align:center;font-weight:700}
+  .game .o.next:hover{background:var(--red-deep)}
+  .game .total{font:750 clamp(44px,11cqi,68px)/1 var(--head);color:var(--paid);margin-top:14px}
+  .game .total+p{margin-top:8px;font-size:18px}
+  .game .note{margin-top:12px;font-size:14px;color:var(--ink-2)}
+  @container (min-width:500px){.game .desk{grid-template-columns:minmax(0,.82fr) minmax(0,1fr)}}
+</style>
+
+<script>
+  type Fix = { t: string; ok?: boolean; say: string };
+  type Claim = { why: string; ask: string; proof: string; fields: [string, string][]; wrong: number[]; hint: string[]; found: string; fixes: Fix[]; fixed?: [number, string]; pay: number; lesson: string };
+  const claims: Claim[] = [
+    { why: '"We can\'t find a member with this ID."', ask: "Compare the two. Tap the line on the claim that's wrong.",
+      proof: '<h3>Rosa\'s insurance card</h3><dl><div><dt>Member</dt><dd>Rosa Delgado</dd></div><div><dt>Member ID</dt><dd>W447190</dd></div><div><dt>Born</dt><dd>06/14/1988</dd></div><div><dt>Plan</dt><dd>Lakeside Health</dd></div></dl>',
+      fields: [['Patient','Rosa Delgado'],['Born','06/14/1988'],['Plan','Lakeside Health'],['Member ID','W474190'],['Charge','$145.00']], wrong: [3],
+      hint: ['Her name matches the card. Keep looking.','That birth date matches. Keep looking.','Right plan. Keep looking.','','The charge is fine. This denial is about who she is.'],
+      found: 'You found it. Two digits got swapped when someone typed the ID. What do you do?',
+      fixes: [{ t: 'Bill Rosa for the $145', say: "Rosa did nothing wrong. A typo in the office shouldn't cost her $145." },{ t: 'Correct the ID and send the claim again', ok: true, say: '' },{ t: 'Cancel the charge', say: "Then the clinic works for free. This one is easy to fix." }],
+      fixed: [3,'W447190'], pay: 145, lesson: "Paid. Small typing errors cause real denials, so careful people do well here." },
+    { why: '"The patient wasn\'t covered on the date of the visit."', ask: 'Check the dates. Tap the line that explains the denial.',
+      proof: '<h3>Marcus\'s insurance card</h3><dl><div><dt>Member</dt><dd>Marcus Bell</dd></div><div><dt>Member ID</dt><dd>K208815</dd></div><div><dt>Plan</dt><dd>Northgate Care</dd></div><div><dt>Coverage starts</dt><dd>03/01/2026</dd></div></dl>',
+      fields: [['Patient','Marcus Bell'],['Member ID','K208815'],['Plan','Northgate Care'],['Date of visit','02/24/2026'],['Charge','$210.00']], wrong: [3,2],
+      hint: ['The name matches. Think about dates.','The ID is right this time. Think about dates.','','','The charge is fine. Think about dates.'],
+      found: 'Right. He was seen five days before this plan began, so you billed the wrong insurer. What now?',
+      fixes: [{ t: 'Change the visit date to March 1', say: "Never. Changing a true fact to get paid is fraud, and billers are trained to refuse." },{ t: 'Send the same claim again', say: 'Nothing has changed, so it will be denied again.' },{ t: 'Ask Marcus who covered him in February and bill that plan', ok: true, say: '' }],
+      fixed: [2,'Previous plan'], pay: 210, lesson: 'Paid by his old plan. Part of this job is a friendly phone call and a bit of detective work.' },
+    { why: '"The service doesn\'t match the reason for the visit."', ask: "Read the doctor's note. Tap the line on the claim that doesn't fit.",
+      proof: '<h3>The doctor\'s note</h3><p>Dana Kim fell on the ice. Left wrist is sore and swollen. X-ray of left wrist today. No break. Rest and ice.</p>',
+      fields: [['Patient','Dana Kim'],['Date of visit','01/19/2026'],['Reason','Left wrist injury'],['Service','X-ray, right wrist'],['Charge','$96.00']], wrong: [3],
+      hint: ['The name is right.','Nothing in the note suggests a wrong date.','That matches the note. Look at what was done.','','The charge is fine. Look at what was done.'],
+      found: 'Good eye. The note says left, but the claim says right. What do you do?',
+      fixes: [{ t: 'Correct the service to match the note and send it again', ok: true, say: '' },{ t: 'Change the reason to right wrist so they match', say: "Then both lines would be wrong. The claim has to say what really happened." },{ t: 'Appeal and say the insurer made a mistake', say: "An appeal is for when the insurer got it wrong. This time the claim did." }],
+      fixed: [3,'X-ray, left wrist'], pay: 96, lesson: "Paid. You just did a little of what a medical coder does, too." },
+  ];
+  const $ = (id: string) => document.getElementById(id)!;
+  const body = $('g-body'), say = $('g-say'), opts = $('g-opts'), prog = $('g-prog'), start = body.innerHTML;
+  let n = 0, slips = 0;
+  const tell = (t: string, good = false) => { say.className = good ? 'say good' : 'say'; say.innerHTML = t ? `<p>${t}</p>` : ''; };
+  const btn = (t: string, cls: string, fn: (b: HTMLButtonElement) => void) => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.textContent = t; b.onclick = () => fn(b); opts.append(b); return b; };
+  function show(focus = false) {
+    const c = claims[n];
+    prog.textContent = `Claim ${n + 1} of ${claims.length}`;
+    $('g-why').textContent = c.why; $('g-ask').textContent = c.ask; $('g-proof').innerHTML = c.proof;
+    const box = $('g-fields'); box.innerHTML = ''; tell(''); opts.innerHTML = '';
+    c.fields.forEach(([k, v], i) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'f'; b.innerHTML = `<span>${k}</span><b>${v}</b>`;
+      b.onclick = () => {
+        if (!c.wrong.includes(i)) { slips++; b.classList.add('ok'); b.disabled = true; return tell(c.hint[i]); }
+        [...box.children].forEach((x) => ((x as HTMLButtonElement).disabled = true)); b.classList.add('hit'); tell(c.found, true); choose();
+      };
+      box.append(b);
+    });
+    if (focus) (box.firstElementChild as HTMLElement).focus({ preventScroll: true });
+  }
+  function choose() {
+    const c = claims[n];
+    c.fixes.forEach((f) => btn(f.t, 'o', (b) => {
+      if (!f.ok) { slips++; b.disabled = true; return tell(f.say); }
+      const row = $('g-fields').children[c.fixed![0]]; row.className = 'f fixed'; row.querySelector('b')!.textContent = c.fixed![1];
+      opts.innerHTML = ''; tell(`<strong>$${c.pay} collected.</strong> ${c.lesson}`, true);
+      btn(n < claims.length - 1 ? 'Next claim' : 'See how you did', 'o next', () => { if (++n < claims.length) show(true); else finish(); }).focus({ preventScroll: true });
+    }));
+  }
+  function finish() {
+    const sum = claims.reduce((a, c) => a + c.pay, 0); prog.textContent = 'All done'; tell(''); opts.innerHTML = '';
+    body.innerHTML = `<p class="total">$${sum} paid</p><p>${slips ? `You fixed all three claims with ${slips} wrong turn${slips > 1 ? 's' : ''}. Wrong turns are normal, and each one taught you something.` : 'You fixed all three without a single wrong turn.'} How did that feel?</p>`;
+    const ends: [string, string][] = [
+      ['I liked it', 'That\'s the best sign there is. <a href="#paths">See the four ways in</a>, or <a href="#pay">check the pay near you</a>.'],
+      ['It was fine', 'Fair enough. Real billers do this all day, so <a href="#fit">read the honest version of the job</a> before you spend any money.'],
+      ['Not for me', "Good to know now, before paying for school. If you'd rather work with people, look at front-desk or medical assistant jobs instead."],
+    ];
+    ends.forEach(([t, r]) => btn(t, 'o', () => tell(r, true)));
+    btn('Play again', 'o next', () => { n = 0; slips = 0; body.innerHTML = start; show(true); });
+  }
+  show();
+</script>

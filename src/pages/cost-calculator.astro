@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro'; import Top from '../components/Top.astro'; import Ads from '../components/Ads.astro'; import { states, us } from '../lib/data';
+const inp = [['tu', 'Tuition and school fees', 4746], ['bk', 'Books and supplies', 900], ['ex', 'Exam and membership', 650], ['ot', 'Childcare, gas, anything else', 300], ['gr', 'Grants or help from an employer', 0]];
+---
+<Base title="Medical Billing and Coding School Cost Calculator" description="Add up the real cost of medical billing and coding training, then see how many months of work it takes to earn it back in your state.">
+  <Top crumbs={[['Cost calculator']]} h1="What will training really cost you?" lead="Change the numbers to match a school you're looking at. The answer updates as you type." />
+  <section class="band"><div class="in cols">
+    <form id="c">
+      <p class="pre"><b>Start from</b> <button type="button" data-p="4746,900,650,300">Public college</button> <button type="button" data-p="18450,0,650,300">Career school</button> <button type="button" data-p="0,250,650,0">Self-study</button></p>
+      {inp.map(([id, t, v]: any) => <label class="field">{t}<span class="d"><i>$</i><input id={id} type="number" inputmode="numeric" min="0" step="50" value={v} /></span></label>)}
+      <label class="field">What you earn now, per year<span class="d"><i>$</i><input id="now" type="number" inputmode="numeric" min="0" step="500" value="31000" /></span></label>
+      <div class="two"><label class="field">State<select id="st">{states.map((s) => <option value={s.id} selected={s.id === 'NJ'}>{s.name}</option>)}</select></label><label class="field">Job<select id="jb"><option value="b">Billing</option><option value="c">Coding</option></select></label></div>
+    </form>
+    <div class="out" aria-live="polite"><h2>You'd pay</h2><strong id="tot"></strong><p id="say"></p><dl><div><dt>Likely starting pay</dt><dd id="lo"></dd></div><div><dt>Middle pay in your state</dt><dd id="mid"></dd></div><div><dt>Raise over what you earn now</dt><dd id="up"></dd></div></dl></div>
+  </div><div class="in"><p class="small nt">Likely starting pay is our own estimate: a third of the way from your state's lowest-paid tenth to its middle, using May 2025 government wages. Figures are before tax. The public college and career school amounts are national middle prices for 2024–25. Book costs are a rough guide, so use the school's own figure.</p></div></section>
+  <section class="band soft"><div class="in cols"><div class="t"><h2>Ways to shrink the total</h2><ul><li>Ask for the price with books and the exam included, in writing.</li><li>Fill out the FAFSA. Grants don't have to be paid back.</li><li>Ask your employer, or the one you'd like to work for, about tuition help.</li><li>Check whether your local American Job Center pays for billing training.</li></ul><p class="acts"><a class="btn" href="/guides/financial-aid/">How to pay for it</a><a class="btn ghost" href="/guides/free-training/">Free and low-cost training</a></p></div><Ads /></div></section>
+</Base>
+<script type="application/json" id="cd" set:html={JSON.stringify(Object.fromEntries(states.map((s) => [s.id, [s.name, s.b10, s.biller, s.c10, s.coder]])))}></script>
+<style>
+  .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px 60px;align-items:start}
+  form{display:grid;gap:16px}.pre{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.pre button{min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:10px;background:#fff;cursor:pointer;font-weight:600}.pre button:hover{background:var(--pink)}
+  .d{position:relative;display:block}.d i{position:absolute;left:15px;top:13px;font-style:normal;font-weight:400}.d input{padding-left:30px}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .out{background:var(--red-deep);color:#fff;border-radius:22px;padding:clamp(24px,3.4vw,42px);position:sticky;top:96px}.out h2{font-size:26px}.out strong{display:block;font:750 clamp(60px,8vw,104px)/1 var(--head);letter-spacing:-.02em;margin:4px 0 14px}.out p{font-size:20px;line-height:1.4}
+  .out dl{margin:26px 0 0}.out dl div{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-top:1.5px solid rgb(255 255 255/.35)}.out dd{margin:0;font-weight:700;white-space:nowrap}
+  .nt{margin-top:28px;max-width:88ch}.t ul{padding-left:1.2em;font-size:18px}.t li+li{margin-top:10px}
+  @media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}.out{position:static}}
+</style>
+<script>
+  const $ = (i: string) => document.getElementById(i) as HTMLInputElement, D = JSON.parse($('cd').textContent!), m = (n: number) => '$' + Math.round(n).toLocaleString('en-US');
+  const ids = ['tu', 'bk', 'ex', 'ot', 'gr', 'now'], v = (i: string) => Math.max(0, +$(i).value || 0);
+  const run = () => {
+    const tot = Math.max(0, v('tu') + v('bk') + v('ex') + v('ot') - v('gr')), [name, b1, b5, c1, c5] = D[$('st').value], lo0 = $('jb').value === 'b' ? b1 : c1, mid = $('jb').value === 'b' ? b5 : c5, lo = Math.round((lo0 + (mid - lo0) / 3) / 100) * 100, up = lo - v('now');
+    $('tot').textContent = m(tot); $('lo').textContent = m(lo); $('mid').textContent = m(mid); $('up').textContent = up > 0 ? m(up) + ' a year' : 'None at first';
+    const mo = Math.ceil(tot / (up / 12));
+    $('say').textContent = tot === 0 ? 'Your grants cover everything. Make sure you get that in writing.' : up <= 0 ? `A first job in ${name} may not pay more than you earn now. You'd be training for the higher pay that comes with experience, so keep the cost low.` : mo > 60 ? 'At that raise it would take more than five years to earn this back. Look for a cheaper program.' : `At starting pay in ${name}, the raise would cover that in about ${mo} month${mo === 1 ? '' : 's'} of work.`;
+    try { localStorage.setItem('gimb-calc', JSON.stringify([...ids, 'st', 'jb'].map((i) => $(i).value))); } catch {}
+  };
+  try { const s = JSON.parse(localStorage.getItem('gimb-calc') || 'null'); if (s) [...ids, 'st', 'jb'].forEach((i, k) => ($(i).value = s[k])); } catch {}
+  $('c').addEventListener('input', run);
+  document.querySelectorAll<HTMLElement>('[data-p]').forEach((b) => b.addEventListener('click', () => { b.dataset.p!.split(',').forEach((x, k) => ($(ids[k]).value = x)); run(); }));
+  run();
+</script>
