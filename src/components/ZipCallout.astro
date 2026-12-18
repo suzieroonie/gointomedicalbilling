@@ -4,11 +4,11 @@
 // If an ad blocker stops ESYOH's script, the card is removed.
 import { esyoh } from '../config';
 // widget: ESYOH widget ID. results: ESYOH's "results" setting ('none' leaves it out). layout: ESYOH's widget_style.
-// hang: how far (px) the hero callout reaches into the next section. reserve: room (px) held for the widget before it loads.
-const { inline = false, widget = esyoh.heroWidget, results: wanted = esyoh.heroWidgetResults, layout = '', hang = 140, reserve = 180, label = 'Sponsored program search' } = Astro.props;
+// wide: a wider inline card. hang: how far (px) the hero callout reaches into the next section. reserve: room (px) held for the widget before it loads.
+const { inline = false, widget = esyoh.heroWidget, results: wanted = esyoh.heroWidgetResults, layout = '', hang = 140, reserve = 180, label = 'Sponsored program search', wide = false } = Astro.props;
 const results = wanted === 'none' ? '' : wanted;
 ---
-<aside class:list={['zc', { inline }]} aria-label={label} style={`--hang:${hang}px;--reserve:${reserve}px`}>
+<aside class:list={['zc', { inline, wide }]} aria-label={label} style={`--hang:${hang}px;--reserve:${reserve}px`}>
   <p class="tag"><b>Sponsored</b></p>
   <div class="esy_widget_container"></div>
 </aside>
@@ -30,5 +30,5 @@ const results = wanted === 'none' ? '' : wanted;
   .tag{font-size:14px}.tag b{color:var(--ink);background:var(--gold);border-radius:6px;padding:2px 8px}
   .esy_widget_container{margin-top:8px;min-height:var(--reserve)}
   @media(min-width:1000px){.zc:not(.inline){margin:0 0 calc(-1 * var(--hang));align-self:end}}
-  .zc.inline{max-width:640px;margin:clamp(40px,5vw,60px) auto 0}
+  .zc.inline{max-width:640px;margin:clamp(40px,5vw,60px) auto 0}.zc.inline.wide{max-width:900px}
 </style>

@@ -42,9 +42,9 @@ export const esyoh = {
   stateWidgetOnOnlinePage: true,
   // The ZIP search callout in the hero of /schools/online/ too (December 18, 2026).
   heroWidgetOnOnlinePage: true,
-  // The ZIP search as a card between the state and city tables on /pay/ (December 18, 2026).
+  // Pay page (December 18, 2026, swapped at Jill's request): the ZIP search in the hero with the offset design,
+  // and the two-school programs list (compact table layout) between the state and city tables.
   zipOnPayPage: true,
-  // Two-school programs list, compact table layout, in the pay page hero with the offset design (December 18, 2026).
-  payHeroWidget: '940985',
-  payHeroWidgetOn: true,
+  payListWidget: '940985',
+  payListOn: true,
 };
