@@ -42,4 +42,6 @@ export const esyoh = {
   stateWidgetOnOnlinePage: true,
   // The ZIP search callout in the hero of /schools/online/ too (December 18, 2026).
   heroWidgetOnOnlinePage: true,
+  // The ZIP search as a card between the state and city tables on /pay/ (December 18, 2026).
+  zipOnPayPage: true,
 };
