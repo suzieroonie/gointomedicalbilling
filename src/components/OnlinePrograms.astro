@@ -1,5 +1,5 @@
 ---
-// Sponsored ESYOH table of online programs, shown below the school list on state pages.
+// Sponsored ESYOH list of online programs (ESYOH's default layout), shown below the school list on state pages.
 // ESYOH's code draws the table, so it needs a script. If an ad blocker stops it, people get a link to our own online list instead.
 import { esyoh } from '../config';
 ---
@@ -18,7 +18,7 @@ import { esyoh } from '../config';
     new MutationObserver(() => {
       for (const link of box.querySelectorAll('a[href^="http"]')) if (!link.rel.includes('sponsored')) link.rel = 'sponsored noopener';
     }).observe(box, { childList: true, subtree: true });
-    window.ESY.Widget({ domain_id: domain, widget_style: 'table_listing', widget_id: widget, new_window: 'y' });
+    window.ESY.Widget({ domain_id: domain, widget_id: widget, new_window: 'y' });
   });
 </script>
 <style>
