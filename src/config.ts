@@ -52,4 +52,7 @@ export const esyoh = {
   // Uses ESYOH's compact table layout, which fits the narrow sidebar. The sidebar is hidden on phones.
   sidebarWidget: '940985',
   sidebarWidgetOn: true,
+  // Widget 865487 (ZIP search plus school listings) on the home page, after the questions to ask schools (December 18, 2026).
+  homeWidget: '865487',
+  homeWidgetOn: true,
 };

@@ -1,5 +1,5 @@
 ---
-import Ads from './Ads.astro'; import { states, schools } from '../lib/data';
+import Ads from './Ads.astro'; import ZipCallout from './ZipCallout.astro'; import EsyScript from './EsyScript.astro'; import { esyoh } from '../config'; import { states, schools } from '../lib/data';
 const ask = ['What will I pay in total, with books, fees and the exam?','Which exam does this prepare me for, and is the fee included?','How many students finish, and how many pass on the first try?','Can I talk to someone who graduated last year?','Will you help me find a first job, and what does that help look like?','Do the credits transfer if I want a degree later?'];
 ---
 <section id="schools" class="band">
@@ -10,6 +10,7 @@ const ask = ['What will I pay in total, with books, fees and the exam?','Which e
     <div class="cols"><Ads fallback="" />
       <div class="ask"><h3>Ask every school these six things</h3><ol>{ask.map((q) => <li>{q}</li>)}</ol><p>If a school won't answer the first three in writing, keep looking.</p></div>
     </div>
+    {esyoh.homeWidgetOn && <><ZipCallout inline wide widget={esyoh.homeWidget} results="2" reserve={400} label="Sponsored programs" /><EsyScript /></>}
   </div>
 </section>
 <style>
