@@ -42,14 +42,9 @@ export const esyoh = {
   stateWidgetOnOnlinePage: true,
   // The ZIP search callout in the hero of /schools/online/ too (December 18, 2026).
   heroWidgetOnOnlinePage: true,
-  // Pay page (December 18, 2026, swapped at Jill's request): the ZIP search in the hero with the offset design,
-  // and the two-school programs list (compact table layout) between the state and city tables.
+  // Pay page (December 18, 2026): the ZIP search in the hero with the offset design, and widget 865487
+  // (ZIP search plus school listings) between the state and city tables. Only these two on the page.
   zipOnPayPage: true,
-  payListWidget: '940985',
+  payListWidget: '865487',
   payListOn: true,
-  // A test at Jill's request (December 18, 2026): widget 865487, two results, at the bottom of the pay page only.
-  payBottomWidget: '865487',
-  payBottomOn: true,
-  // Also a test (December 18, 2026): widget 931799 with two results, right above 865487, to compare them.
-  payCompareOn: true,
 };

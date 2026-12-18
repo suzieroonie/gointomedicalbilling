@@ -11,24 +11,22 @@ const faqs = [
 ---
 <Base title="Medical Billing and Coding Salary by State (May 2025 Data)" description="What medical billers and coders earn in every state, from government wage data, with pay adjusted for living costs.">
   <Top crumbs={[['Pay']]} h1="Medical billing and coding salary in every state" lead={`The middle pay is ${money(us.biller)} a year for billers and ${money(us.coder)} for coders. Where you live moves both numbers a lot, and so does the rent.`} >{esyoh.zipOnPayPage && <ZipCallout slot="aside" results="none" />}</Top>
-  {(esyoh.zipOnPayPage || esyoh.payListOn || esyoh.payBottomOn) && <EsyScript />}
+  {(esyoh.zipOnPayPage || esyoh.payListOn) && <EsyScript />}
   <section class:list={['band', { 'beside-callout': esyoh.zipOnPayPage }]}><div class="in cols"><PayBars rows={[{ name: 'Medical billers, U.S.', lo: us.b10, mid: us.biller, hi: us.b90, kind: 'biller' }, { name: 'Medical coders, U.S.', lo: us.c10, mid: us.coder, hi: us.c90, kind: 'coder' }]} />
     <div class="txt"><h2>Read these with a beginner's eye</h2><p>The middle figure means half of workers earn less, and most beginners are in that half. Look at the bottom tenth for a first-job figure.</p><p>Coders in hospitals had a middle pay of $59,120. Coders in doctors' offices earned $47,120. Where you work can matter as much as which state you're in.</p></div></div></section>
   <section class="band soft"><div class="in"><h2>Every state, side by side</h2>
     <div class="ctl"><label class="field">Sort by<select id="s"><option value="b">Biller pay</option><option value="c">Coder pay</option><option value="br">Biller pay after living costs</option><option value="cr">Coder pay after living costs</option><option value="n">State name</option></select></label><p>"After living costs" shows what the pay would feel like at average U.S. prices.</p></div>
     <div class="tw" tabindex="0" role="region" aria-label="Pay by state"><table id="t"><thead><tr><th>State</th><th>Billers</th><th>After living costs</th><th>Coders</th><th>After living costs</th><th>Coding jobs to 2034</th></tr></thead><tbody>{rows.map((s) => <tr data-n={s.name} data-b={s.biller} data-c={s.coder} data-br={s.bReal} data-cr={s.cReal}><td><a href={`/schools/${s.slug}/#pay`}>{s.name}</a></td><td class="n"><b>{money(s.biller)}</b></td><td class="n">{money(s.bReal)}</td><td class="n"><b>{money(s.coder)}</b></td><td class="n">{money(s.cReal)}</td><td class="n">{s.cg == null ? 'Not published' : pct(s.cg)}</td></tr>)}</tbody></table></div>
-    {esyoh.payListOn && <ZipCallout inline wide widget={esyoh.payListWidget} results="2" layout="table_listing" reserve={480} label="Sponsored programs" />}
+    {esyoh.payListOn && <ZipCallout inline wide widget={esyoh.payListWidget} results="2" reserve={600} label="Sponsored programs" />}
   </div></section>
   <section class="band"><div class="in"><h2>Big cities</h2><div class="tw" tabindex="0" role="region" aria-label="Pay by city"><table><thead><tr><th>Area</th><th>Billers</th><th>Coders</th><th>Prices compared with U.S.</th></tr></thead><tbody>{[...metros].sort((a, b) => b.biller - a.biller).map((m) => <tr><td><a href={`/schools/${byId(m.state).slug}/${m.slug}/`}>{m.name}</a></td><td class="n"><b>{money(m.biller)}</b></td><td class="n"><b>{money(m.coder)}</b></td><td class="n">{m.rpp ? pct(Math.round(m.rpp - 100)) : 'Not published'}</td></tr>)}</tbody></table></div></div></section>
   <section class="band soft"><div class="in cols"><Faq items={faqs} /><div class="stack"><Ads /><Sources items={[{ t: 'U.S. Bureau of Labor Statistics, Occupational Employment and Wage Statistics, May 2025', u: 'https://www.bls.gov/oes/' }, { t: 'U.S. Bureau of Labor Statistics, Medical Records Specialists', u: 'https://www.bls.gov/ooh/healthcare/medical-records-and-health-information-technicians.htm' }, { t: 'Projections Central, 2024–2034', u: 'https://projectionscentral.org/longterm' }, { t: 'U.S. Bureau of Economic Analysis, regional price levels, 2025', u: 'https://fred.stlouisfed.org/release?rid=403' }]} /></div></div></section>
-  {esyoh.payBottomOn && <section class="band bottom-widget"><div class="in">{esyoh.payCompareOn && <ZipCallout inline wide results="2" label="Sponsored program search" />}<ZipCallout inline wide widget={esyoh.payBottomWidget} results="2" reserve={300} label="Sponsored programs" /></div></section>}
 </Base>
 <style>
   .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 64px;align-items:start}.txt p{margin-top:16px;font-size:18px}.stack{display:grid;gap:36px}
   .ctl{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end;margin:26px 0 20px}.ctl .field{flex:0 1 310px}.ctl p{flex:1 1 280px;color:var(--ink-2)}
   h2+.tw{margin-top:24px}table{min-width:640px}
   @media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
-  .bottom-widget .zc:first-child{margin-top:0}
   /* Moves the text below the hero callout that hangs into this section. */
   @media(min-width:1000px){.beside-callout .txt{margin-top:90px}}
 </style>
