@@ -21,14 +21,14 @@ const faqs = [
   </div></section>
   <section class="band"><div class="in"><h2>Big cities</h2><div class="tw" tabindex="0" role="region" aria-label="Pay by city"><table><thead><tr><th>Area</th><th>Billers</th><th>Coders</th><th>Prices compared with U.S.</th></tr></thead><tbody>{[...metros].sort((a, b) => b.biller - a.biller).map((m) => <tr><td><a href={`/schools/${byId(m.state).slug}/${m.slug}/`}>{m.name}</a></td><td class="n"><b>{money(m.biller)}</b></td><td class="n"><b>{money(m.coder)}</b></td><td class="n">{m.rpp ? pct(Math.round(m.rpp - 100)) : 'Not published'}</td></tr>)}</tbody></table></div></div></section>
   <section class="band soft"><div class="in cols"><Faq items={faqs} /><div class="stack"><Ads /><Sources items={[{ t: 'U.S. Bureau of Labor Statistics, Occupational Employment and Wage Statistics, May 2025', u: 'https://www.bls.gov/oes/' }, { t: 'U.S. Bureau of Labor Statistics, Medical Records Specialists', u: 'https://www.bls.gov/ooh/healthcare/medical-records-and-health-information-technicians.htm' }, { t: 'Projections Central, 2024–2034', u: 'https://projectionscentral.org/longterm' }, { t: 'U.S. Bureau of Economic Analysis, regional price levels, 2025', u: 'https://fred.stlouisfed.org/release?rid=403' }]} /></div></div></section>
-  {esyoh.payBottomOn && <section class="band bottom-widget"><div class="in"><ZipCallout inline wide widget={esyoh.payBottomWidget} results="2" reserve={300} label="Sponsored programs" /></div></section>}
+  {esyoh.payBottomOn && <section class="band bottom-widget"><div class="in">{esyoh.payCompareOn && <ZipCallout inline wide results="2" label="Sponsored program search" />}<ZipCallout inline wide widget={esyoh.payBottomWidget} results="2" reserve={300} label="Sponsored programs" /></div></section>}
 </Base>
 <style>
   .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 64px;align-items:start}.txt p{margin-top:16px;font-size:18px}.stack{display:grid;gap:36px}
   .ctl{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end;margin:26px 0 20px}.ctl .field{flex:0 1 310px}.ctl p{flex:1 1 280px;color:var(--ink-2)}
   h2+.tw{margin-top:24px}table{min-width:640px}
   @media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
-  .bottom-widget .zc{margin-top:0}
+  .bottom-widget .zc:first-child{margin-top:0}
   /* Moves the text below the hero callout that hangs into this section. */
   @media(min-width:1000px){.beside-callout .txt{margin-top:90px}}
 </style>

@@ -50,4 +50,6 @@ export const esyoh = {
   // A test at Jill's request (December 18, 2026): widget 865487, two results, at the bottom of the pay page only.
   payBottomWidget: '865487',
   payBottomOn: true,
+  // Also a test (December 18, 2026): widget 931799 with two results, right above 865487, to compare them.
+  payCompareOn: true,
 };
