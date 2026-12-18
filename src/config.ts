@@ -49,6 +49,7 @@ export const esyoh = {
   payListOn: true,
   // Two-school programs list in the sidebar of every article-style page (guides, careers, certifications,
   // paths, get hired, what is / is it for me), below the "Not sure where to start?" box (December 18, 2026).
+  // Uses ESYOH's compact table layout, which fits the narrow sidebar. The sidebar is hidden on phones.
   sidebarWidget: '940985',
   sidebarWidgetOn: true,
 };

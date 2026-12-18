@@ -37,7 +37,7 @@ const payRow = d.pay === 'biller' ? { name: 'Billing clerks, U.S.', lo: us.b10, 
       <div class:list={['side', { 'with-widget': esyoh.sidebarWidgetOn }]}>
         {toc.length > 2 && <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul>{toc.map((h: any) => <li><a href={'#' + h.slug}>{h.text}</a></li>)}</ul></nav>}
         <Ads side head="Ready to look at schools?" />
-        {esyoh.sidebarWidgetOn && <><ZipCallout inline widget={esyoh.sidebarWidget} results="2" reserve={400} label="Sponsored programs" /><EsyScript /></>}
+        {esyoh.sidebarWidgetOn && <><ZipCallout inline widget={esyoh.sidebarWidget} results="2" layout="table_listing" reserve={400} label="Sponsored programs" /><EsyScript /></>}
       </div>
     </div>
   </div>

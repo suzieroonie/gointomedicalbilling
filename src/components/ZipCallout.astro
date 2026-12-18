@@ -16,7 +16,8 @@ const results = wanted === 'none' ? '' : wanted;
   const own = document.currentScript?.previousElementSibling;
   document.addEventListener('DOMContentLoaded', () => {
     const box = own?.querySelector('.esy_widget_container');
-    if (!box) return;
+    // Hidden (like the sidebar on phones): don't load it, so no unseen views are counted.
+    if (!box || !own.getClientRects().length) return;
     if (!window.ESY) { box.closest('.zc')?.remove(); return; }
     // ESYOH fills the first unclaimed box on the page, so hold the others back while this one is filled.
     const held = [...document.querySelectorAll('.esy_widget_container')].filter((c) => c !== box && !c.id);
