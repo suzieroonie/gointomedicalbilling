@@ -38,4 +38,6 @@ export const esyoh = {
   heroWidgetOnCities: true,
   // The online programs list below the school list on city pages too (December 18, 2026). false turns it off there.
   stateWidgetOnCities: true,
+  // The online programs list below the school list on /schools/online/ too (December 18, 2026).
+  stateWidgetOnOnlinePage: true,
 };

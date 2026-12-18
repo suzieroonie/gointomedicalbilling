@@ -1,6 +1,6 @@
 ---
-import Base from '../../layouts/Base.astro'; import Top from '../../components/Top.astro'; import Ads from '../../components/Ads.astro'; import Faq from '../../components/Faq.astro'; import SchoolList from '../../components/SchoolList.astro'; import PriceNote from '../../components/PriceNote.astro';
-import { schools } from '../../lib/data';
+import Base from '../../layouts/Base.astro'; import Top from '../../components/Top.astro'; import Ads from '../../components/Ads.astro'; import Faq from '../../components/Faq.astro'; import SchoolList from '../../components/SchoolList.astro'; import PriceNote from '../../components/PriceNote.astro'; import OnlinePrograms from '../../components/OnlinePrograms.astro'; import EsyScript from '../../components/EsyScript.astro';
+import { schools } from '../../lib/data'; import { esyoh } from '../../config';
 const L = schools.filter((s) => s.o.length).sort((a, b) => b.g - a.g);
 const pub = L.filter((s) => s.t === 'public').length;
 const faqs = [
@@ -12,8 +12,9 @@ const faqs = [
 ---
 <Base title="Online Medical Billing and Coding Schools | Go Into Medical Billing" description={`${L.length} schools with online medical billing and coding classes, with prices and program types.`}>
   <Top crumbs={[['Schools', '/schools/'], ['Online']]} h1="Online medical billing and coding schools" lead={`${L.length} schools told the Department of Education they offer at least one of these programs at a distance. ${pub} of them are public colleges, which usually cost the least.`} />
+  {esyoh.stateWidgetOnOnlinePage && <EsyScript />}
   <section class="band"><div class="in"><h2>Before you pick one</h2><ul class="ck"><li>Public colleges often charge out-of-state students more, even online. Start with the ones in your own state.</li><li>"Self-paced" only works if you'll actually sit down to it. If you need a push, look for set class times.</li><li>Ask how you get help at 9 p.m. when you're stuck on a claim.</li><li>Make sure the price covers code books. They're a real expense, and they change every year.</li></ul></div></section>
-  <section class="band soft"><div class="in"><h2>The list</h2><div class="gapd"><SchoolList list={L} showState first={15} /></div><PriceNote /></div></section>
+  <section class="band soft"><div class="in"><h2>The list</h2><div class="gapd"><SchoolList list={L} showState first={15} /></div><PriceNote />{esyoh.stateWidgetOnOnlinePage && <OnlinePrograms />}</div></section>
   <section class="band"><div class="in cols"><Ads head="Online schools enrolling now" fallback="next" /><Faq items={faqs} /></div></section>
 </Base>
 <style>.gapd{margin-top:28px}.ck{columns:2 320px;column-gap:48px;padding-left:1.2em;margin:22px 0 0;font-size:18px}.ck li{break-inside:avoid;padding-bottom:14px}.ck li::marker{color:var(--red)}.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 64px;align-items:start}@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}</style>
