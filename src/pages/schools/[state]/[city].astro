@@ -1,6 +1,6 @@
 ---
-import Base from '../../../layouts/Base.astro'; import Top from '../../../components/Top.astro'; import Ads from '../../../components/Ads.astro'; import Faq from '../../../components/Faq.astro'; import Sources from '../../../components/Sources.astro'; import SchoolList from '../../../components/SchoolList.astro'; import PayBars from '../../../components/PayBars.astro'; import PriceNote from '../../../components/PriceNote.astro';
-import { metros, schools, us, money, num, gap, byId, list } from '../../../lib/data'; import { site } from '../../../config';
+import Base from '../../../layouts/Base.astro'; import Top from '../../../components/Top.astro'; import Ads from '../../../components/Ads.astro'; import Faq from '../../../components/Faq.astro'; import Sources from '../../../components/Sources.astro'; import SchoolList from '../../../components/SchoolList.astro'; import PayBars from '../../../components/PayBars.astro'; import PriceNote from '../../../components/PriceNote.astro'; import ZipCallout from '../../../components/ZipCallout.astro'; import EsyScript from '../../../components/EsyScript.astro';
+import { metros, schools, us, money, num, gap, byId, list } from '../../../lib/data'; import { site, esyoh } from '../../../config';
 export function getStaticPaths() { return metros.map((m) => ({ params: { state: byId(m.state).slug, city: m.slug }, props: { m } })); }
 const { m } = Astro.props; const s = byId(m.state);
 const L = schools.filter((x) => x.m === m.cbsa).sort((a, b) => b.g - a.g);
@@ -14,12 +14,14 @@ const faqs = [
   { q: `Are there entry-level billing jobs in ${m.name}?`, a: `${num(m.bemp)} people work as billing clerks in ${area}. Search for patient registration, insurance verification and payment posting as well as medical biller, because those titles ask for less experience.` },
 ];
 const url = `/schools/${s.slug}/${m.slug}/`;
+const showZip = esyoh.heroWidgetOnCities;
 const schema = [{ '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], ['Schools', '/schools/'], [s.name, `/schools/${s.slug}/`], [m.name, url]].map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: site.url + u })) }];
 const others = metros.filter((x) => x !== m && x.states.some((a: string) => m.states.includes(a)));
 ---
 <Base title={((t) => t.length > 50 ? t : t + ': Cost and Pay')(`Medical Billing and Coding Schools in ${m.name}`)} description={`${pl(L.length)} for medical billing and coding in ${area}, with prices, plus what billers and coders earn there.`} schema={schema}>
-  <Top crumbs={[['Schools', '/schools/'], [s.name, `/schools/${s.slug}/`], [m.name]]} h1={`Medical billing and coding schools in ${m.name}`} lead={`${pl(L.length)} in ${area} had graduates in this field last year. ${num(m.bemp + m.cemp)} people here already work as billing clerks or coders.`} />
-  <section class="band"><div class="in cols">
+  <Top crumbs={[['Schools', '/schools/'], [s.name, `/schools/${s.slug}/`], [m.name]]} h1={`Medical billing and coding schools in ${m.name}`} lead={`${pl(L.length)} in ${area} had graduates in this field last year. ${num(m.bemp + m.cemp)} people here already work as billing clerks or coders.`} >{showZip && <ZipCallout slot="aside" />}</Top>
+  {showZip && <EsyScript />}
+  <section class:list={['band', { 'beside-callout': showZip }]}><div class="in cols">
     <div><h2>What the work pays here</h2><div class="pb"><PayBars max={Math.max(m.biller, m.coder) * 1.15} rows={[{ name: 'Medical billers', mid: m.biller, us: us.biller, kind: 'biller' }, { name: 'Medical coders', mid: m.coder, us: us.coder, kind: 'coder' }]} /></div><p class="small">Middle (median) yearly pay, May 2025. The black line is the U.S. middle.</p></div>
     <div class="txt"><p>Billers in {area} earn {gap(m.biller, us.biller)} the U.S. middle. Coders earn {gap(m.coder, us.coder)} it. Statewide, {s.name} billers earn {money(s.biller)} and coders earn {money(s.coder)}.</p>
       {m.rpp && <p>Living costs here run {Math.abs(m.rpp - 100) < 1 ? 'close to the national average' : `about ${Math.round(Math.abs(m.rpp - 100))}% ${m.rpp > 100 ? 'above' : 'below'} the national average`}, so a biller's pay feels like <b>{money(bReal)}</b> and a coder's feels like <b>{money(cReal)}</b>.</p>}
@@ -31,6 +33,8 @@ const others = metros.filter((x) => x !== m && x.states.some((a: string) => m.st
 </Base>
 <style>
   .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px 64px;align-items:start}.pb{margin:26px 0 22px}
-  .txt{font-size:19px}.txt p+p{margin-top:16px}.gapd{margin-top:28px}.narrow{display:grid;gap:44px;max-width:900px;margin-inline:auto}
+  .txt{font-size:19px}
+  /* Moves the pay text below the hero callout that hangs into this section. */
+  @media(min-width:1000px){.beside-callout .txt{margin-top:150px}}.txt p+p{margin-top:16px}.gapd{margin-top:28px}.narrow{display:grid;gap:44px;max-width:900px;margin-inline:auto}
   @media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
 </style>

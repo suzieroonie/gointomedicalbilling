@@ -34,4 +34,6 @@ export const esyoh = {
   heroWidget: '931799',
   heroWidgetResults: '2',
   heroWidgetPages: 'all' as string[] | 'all',
+  // The same ZIP search callout on city pages (December 18, 2026). false turns it off there.
+  heroWidgetOnCities: true,
 };
