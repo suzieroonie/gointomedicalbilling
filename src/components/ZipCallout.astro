@@ -1,16 +1,18 @@
 ---
-// Sponsored ESYOH ZIP code search: a callout beside the hero on school pages, or an inline card (pay page).
-// On wide screens it hangs down into the next section. If an ad blocker stops ESYOH's script, the callout is removed.
+// A sponsored ESYOH widget in a card. By default it's the ZIP code search, as a callout beside the hero that
+// hangs down into the next section on wide screens. With `inline` it's a card in the page flow instead (pay page).
+// If an ad blocker stops ESYOH's script, the card is removed.
 import { esyoh } from '../config';
-// inline: a card in the page flow instead of the hero callout. results: ESYOH's "results" setting ('none' leaves it out).
-const { inline = false, results: wanted = esyoh.heroWidgetResults } = Astro.props;
+// widget: ESYOH widget ID. results: ESYOH's "results" setting ('none' leaves it out). layout: ESYOH's widget_style.
+// hang: how far (px) the hero callout reaches into the next section. reserve: room (px) held for the widget before it loads.
+const { inline = false, widget = esyoh.heroWidget, results: wanted = esyoh.heroWidgetResults, layout = '', hang = 140, reserve = 180, label = 'Sponsored program search' } = Astro.props;
 const results = wanted === 'none' ? '' : wanted;
 ---
-<aside class:list={['zc', { inline }]} aria-label="Sponsored program search">
+<aside class:list={['zc', { inline }]} aria-label={label} style={`--hang:${hang}px;--reserve:${reserve}px`}>
   <p class="tag"><b>Sponsored</b></p>
   <div class="esy_widget_container"></div>
 </aside>
-<script is:inline data-cfasync="false" define:vars={{ domain: esyoh.domain, widget: esyoh.heroWidget, results }}>
+<script is:inline data-cfasync="false" define:vars={{ domain: esyoh.domain, widget, results, layout }}>
   const own = document.currentScript?.previousElementSibling;
   document.addEventListener('DOMContentLoaded', () => {
     const box = own?.querySelector('.esy_widget_container');
@@ -19,14 +21,14 @@ const results = wanted === 'none' ? '' : wanted;
     // ESYOH fills the first unclaimed box on the page, so hold the others back while this one is filled.
     const held = [...document.querySelectorAll('.esy_widget_container')].filter((c) => c !== box && !c.id);
     held.forEach((c, i) => (c.id = `esy-hold-${i}`));
-    window.ESY.Widget({ domain_id: domain, ...(results ? { results } : {}), widget_id: widget, new_window: 'y' });
+    window.ESY.Widget({ domain_id: domain, ...(results ? { results } : {}), ...(layout ? { widget_style: layout } : {}), widget_id: widget, new_window: 'y' });
     held.forEach((c) => c.removeAttribute('id'));
   });
 </script>
 <style>
   .zc{position:relative;z-index:2;margin-top:28px;background:#fff;border:1.5px solid var(--rule);border-radius:18px;padding:16px 20px 14px;box-shadow:0 18px 40px -24px rgb(46 16 36/.45)}
   .tag{font-size:14px}.tag b{color:var(--ink);background:var(--gold);border-radius:6px;padding:2px 8px}
-  .esy_widget_container{margin-top:8px;min-height:180px}
-  @media(min-width:1000px){.zc:not(.inline){margin:0 0 -140px;align-self:end}}
+  .esy_widget_container{margin-top:8px;min-height:var(--reserve)}
+  @media(min-width:1000px){.zc:not(.inline){margin:0 0 calc(-1 * var(--hang));align-self:end}}
   .zc.inline{max-width:640px;margin:clamp(40px,5vw,60px) auto 0}
 </style>

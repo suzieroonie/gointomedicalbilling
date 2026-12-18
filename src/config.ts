@@ -44,4 +44,7 @@ export const esyoh = {
   heroWidgetOnOnlinePage: true,
   // The ZIP search as a card between the state and city tables on /pay/ (December 18, 2026).
   zipOnPayPage: true,
+  // Two-school programs list, compact table layout, in the pay page hero with the offset design (December 18, 2026).
+  payHeroWidget: '940985',
+  payHeroWidgetOn: true,
 };
