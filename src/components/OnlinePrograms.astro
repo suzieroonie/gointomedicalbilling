@@ -3,10 +3,12 @@
 // ESYOH's code draws the list, so it needs a script (loaded once per page by EsyScript.astro). If an ad blocker stops it, people get a link to our own online list instead.
 import { esyoh } from '../config';
 const onlinePage = Astro.url.pathname === '/schools/online/';
+// City pages pass their own heading, because ESYOH can list local campuses there, not just online schools.
+const { heading = 'Online Medical Billing & Coding Programs' } = Astro.props;
 ---
 <section class="op" aria-labelledby="op-title">
   <p class="tag"><b>Sponsored</b> Schools pay to be in these results.</p>
-  <h2 id="op-title">Online Medical Billing &amp; Coding Programs</h2>
+  <h2 id="op-title">{heading}</h2>
   <div class="esy_widget_container"><p class="fallback">The sponsored list didn't load. You can still {onlinePage ? <a href="/schools/">browse schools by state</a> : <a href="/schools/online/">see online schools from government records</a>}.</p></div>
 </section>
 <script is:inline data-cfasync="false" define:vars={{ domain: esyoh.domain, widget: esyoh.stateWidget }}>
