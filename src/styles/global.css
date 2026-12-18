@@ -64,3 +64,6 @@ td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
 .field{font-weight:700;display:grid;gap:6px}
 .field select,.field input{width:100%;min-height:50px;border:2px solid var(--ink);border-radius:12px;background:#fff;padding:0 14px;font-size:17px;font-weight:400}
 @media(max-width:600px){table{font-size:15px}.form{grid-template-columns:1fr 1fr}.form dd{font-size:16px}}
+
+/* Inner page top with a callout beside the text (state school pages) */
+@media(min-width:1000px){.ptop .with-aside{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:48px;align-items:end}.ptop .with-aside .lead{max-width:36em}}

@@ -30,4 +30,8 @@ export const esyoh = {
   // To limit it again, list state slugs here instead, e.g. ['alabama'].
   stateWidget: '940985',
   stateWidgetPages: 'all' as string[] | 'all',
+  // ZIP code search in a callout in the hero of each state page (December 18, 2026).
+  heroWidget: '931799',
+  heroWidgetResults: '2',
+  heroWidgetPages: 'all' as string[] | 'all',
 };

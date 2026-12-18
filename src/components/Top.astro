@@ -3,10 +3,11 @@ import { site } from '../config';
 import { updated, longDate } from '../lib/updated.mjs';
 const { crumbs = [], h1, lead, by = false } = Astro.props;
 ---
-<div class="ptop"><div class="in">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a>{crumbs.map(([t, u]: any) => <><span aria-hidden="true">›</span>{u ? <a href={u}>{t}</a> : <span>{t}</span>}</>)}</nav>
+<div class="ptop"><div class:list={['in', { 'with-aside': Astro.slots.has('aside') }]}>
+  <div class="ptext"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a>{crumbs.map(([t, u]: any) => <><span aria-hidden="true">›</span>{u ? <a href={u}>{t}</a> : <span>{t}</span>}</>)}</nav>
   <h1>{h1}</h1>
   {lead && <p class="lead">{lead}</p>}
   {by && <p class="by">{site.author && <>Edited by <a href="/about/#editor">{site.author}</a>. </>}{site.reviewer && <>Reviewed by {site.reviewer}. </>}Updated {longDate(updated(Astro.url.pathname))}.</p>}
-  <slot />
+  <slot /></div>
+  <slot name="aside" />
 </div></div>

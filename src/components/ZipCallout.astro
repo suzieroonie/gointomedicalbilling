@@ -1,0 +1,27 @@
+---
+// Sponsored ESYOH ZIP code search, in a callout beside the hero on state pages.
+// On wide screens it hangs down into the next section. If an ad blocker stops ESYOH's script, the callout is removed.
+import { esyoh } from '../config';
+---
+<aside class="zc" aria-label="Sponsored program search">
+  <p class="tag"><b>Sponsored</b></p>
+  <div class="esy_widget_container"></div>
+</aside>
+<script is:inline data-cfasync="false" define:vars={{ domain: esyoh.domain, widget: esyoh.heroWidget, results: esyoh.heroWidgetResults }}>
+  document.addEventListener('DOMContentLoaded', () => {
+    const box = document.querySelector('.zc .esy_widget_container');
+    if (!box) return;
+    if (!window.ESY) { box.closest('.zc')?.remove(); return; }
+    // ESYOH fills the first unclaimed box on the page, so hold the others back while this one is filled.
+    const held = [...document.querySelectorAll('.esy_widget_container')].filter((c) => c !== box && !c.id);
+    held.forEach((c, i) => (c.id = `esy-hold-${i}`));
+    window.ESY.Widget({ domain_id: domain, results, widget_id: widget, new_window: 'y' });
+    held.forEach((c) => c.removeAttribute('id'));
+  });
+</script>
+<style>
+  .zc{position:relative;z-index:2;margin-top:28px;background:#fff;border:1.5px solid var(--rule);border-radius:18px;padding:16px 20px 14px;box-shadow:0 18px 40px -24px rgb(46 16 36/.45)}
+  .tag{font-size:14px}.tag b{color:var(--ink);background:var(--gold);border-radius:6px;padding:2px 8px}
+  .esy_widget_container{margin-top:8px;min-height:180px}
+  @media(min-width:1000px){.zc{margin:0 0 -140px;align-self:end}}
+</style>
