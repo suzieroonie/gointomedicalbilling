@@ -1,7 +1,7 @@
 ---
 import Base from './Base.astro';
 import Top from '../components/Top.astro';
-import Ads from '../components/Ads.astro';
+import Ads from '../components/Ads.astro'; import ZipCallout from '../components/ZipCallout.astro'; import EsyScript from '../components/EsyScript.astro'; import { esyoh } from '../config';
 import Faq from '../components/Faq.astro';
 import Sources from '../components/Sources.astro';
 import PayBars from '../components/PayBars.astro';
@@ -34,9 +34,10 @@ const payRow = d.pay === 'biller' ? { name: 'Billing clerks, U.S.', lo: us.b10, 
         <Faq items={d.faqs} />
         <Sources items={d.sources} />
       </div>
-      <div class="side">
+      <div class:list={['side', { 'with-widget': esyoh.sidebarWidgetOn }]}>
         {toc.length > 2 && <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul>{toc.map((h: any) => <li><a href={'#' + h.slug}>{h.text}</a></li>)}</ul></nav>}
         <Ads side head="Ready to look at schools?" />
+        {esyoh.sidebarWidgetOn && <><ZipCallout inline widget={esyoh.sidebarWidget} results="2" reserve={400} label="Sponsored programs" /><EsyScript /></>}
       </div>
     </div>
   </div>
@@ -46,6 +47,8 @@ const payRow = d.pay === 'biller' ? { name: 'Billing clerks, U.S.', lo: us.b10, 
   .cols{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:40px 72px;align-items:start}
   .main{display:grid;gap:48px}
   .side{position:sticky;top:96px;display:grid;gap:26px}
+  /* With the sponsored list the sidebar is taller than the screen, so it scrolls with the page instead of sticking. */
+  .side.with-widget{position:static}.side :global(.zc){margin:0}
   .toc h2{font-size:20px}.toc ul{list-style:none;padding:0;margin:10px 0 0}.toc li{border-top:1.5px solid var(--rule)}.toc a{display:block;padding:10px 0;text-decoration:none;font-size:16px;line-height:1.35;color:var(--ink)}.toc a:hover{color:var(--red-deep);text-decoration:underline}
   .pay{background:var(--pink-soft);border-radius:18px;padding:26px 28px}.pay h2{font-size:30px;margin-bottom:16px}.pay .small{margin-top:16px}
   @media(max-width:980px){.cols{grid-template-columns:minmax(0,1fr)}.side{display:none}}

@@ -47,4 +47,8 @@ export const esyoh = {
   zipOnPayPage: true,
   payListWidget: '865487',
   payListOn: true,
+  // Two-school programs list in the sidebar of every article-style page (guides, careers, certifications,
+  // paths, get hired, what is / is it for me), below the "Not sure where to start?" box (December 18, 2026).
+  sidebarWidget: '940985',
+  sidebarWidgetOn: true,
 };
