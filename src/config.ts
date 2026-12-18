@@ -36,4 +36,6 @@ export const esyoh = {
   heroWidgetPages: 'all' as string[] | 'all',
   // The same ZIP search callout on city pages (December 18, 2026). false turns it off there.
   heroWidgetOnCities: true,
+  // The online programs list below the school list on city pages too (December 18, 2026). false turns it off there.
+  stateWidgetOnCities: true,
 };

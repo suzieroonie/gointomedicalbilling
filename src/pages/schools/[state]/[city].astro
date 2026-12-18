@@ -1,5 +1,5 @@
 ---
-import Base from '../../../layouts/Base.astro'; import Top from '../../../components/Top.astro'; import Ads from '../../../components/Ads.astro'; import Faq from '../../../components/Faq.astro'; import Sources from '../../../components/Sources.astro'; import SchoolList from '../../../components/SchoolList.astro'; import PayBars from '../../../components/PayBars.astro'; import PriceNote from '../../../components/PriceNote.astro'; import ZipCallout from '../../../components/ZipCallout.astro'; import EsyScript from '../../../components/EsyScript.astro';
+import Base from '../../../layouts/Base.astro'; import Top from '../../../components/Top.astro'; import Ads from '../../../components/Ads.astro'; import Faq from '../../../components/Faq.astro'; import Sources from '../../../components/Sources.astro'; import SchoolList from '../../../components/SchoolList.astro'; import PayBars from '../../../components/PayBars.astro'; import PriceNote from '../../../components/PriceNote.astro'; import ZipCallout from '../../../components/ZipCallout.astro'; import OnlinePrograms from '../../../components/OnlinePrograms.astro'; import EsyScript from '../../../components/EsyScript.astro';
 import { metros, schools, us, money, num, gap, byId, list } from '../../../lib/data'; import { site, esyoh } from '../../../config';
 export function getStaticPaths() { return metros.map((m) => ({ params: { state: byId(m.state).slug, city: m.slug }, props: { m } })); }
 const { m } = Astro.props; const s = byId(m.state);
@@ -15,19 +15,20 @@ const faqs = [
 ];
 const url = `/schools/${s.slug}/${m.slug}/`;
 const showZip = esyoh.heroWidgetOnCities;
+const showPrograms = esyoh.stateWidgetOnCities;
 const schema = [{ '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], ['Schools', '/schools/'], [s.name, `/schools/${s.slug}/`], [m.name, url]].map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: site.url + u })) }];
 const others = metros.filter((x) => x !== m && x.states.some((a: string) => m.states.includes(a)));
 ---
 <Base title={((t) => t.length > 50 ? t : t + ': Cost and Pay')(`Medical Billing and Coding Schools in ${m.name}`)} description={`${pl(L.length)} for medical billing and coding in ${area}, with prices, plus what billers and coders earn there.`} schema={schema}>
   <Top crumbs={[['Schools', '/schools/'], [s.name, `/schools/${s.slug}/`], [m.name]]} h1={`Medical billing and coding schools in ${m.name}`} lead={`${pl(L.length)} in ${area} had graduates in this field last year. ${num(m.bemp + m.cemp)} people here already work as billing clerks or coders.`} >{showZip && <ZipCallout slot="aside" />}</Top>
-  {showZip && <EsyScript />}
+  {(showZip || showPrograms) && <EsyScript />}
   <section class:list={['band', { 'beside-callout': showZip }]}><div class="in cols">
     <div><h2>What the work pays here</h2><div class="pb"><PayBars max={Math.max(m.biller, m.coder) * 1.15} rows={[{ name: 'Medical billers', mid: m.biller, us: us.biller, kind: 'biller' }, { name: 'Medical coders', mid: m.coder, us: us.coder, kind: 'coder' }]} /></div><p class="small">Middle (median) yearly pay, May 2025. The black line is the U.S. middle.</p></div>
     <div class="txt"><p>Billers in {area} earn {gap(m.biller, us.biller)} the U.S. middle. Coders earn {gap(m.coder, us.coder)} it. Statewide, {s.name} billers earn {money(s.biller)} and coders earn {money(s.coder)}.</p>
       {m.rpp && <p>Living costs here run {Math.abs(m.rpp - 100) < 1 ? 'close to the national average' : `about ${Math.round(Math.abs(m.rpp - 100))}% ${m.rpp > 100 ? 'above' : 'below'} the national average`}, so a biller's pay feels like <b>{money(bReal)}</b> and a coder's feels like <b>{money(cReal)}</b>.</p>}
       {pub[0] && <p>{pub[0].n} is the cheapest public option on this page, at {money(pub[0].yr)} a year for local students.{whole[0] && <> {whole[0].n} charges {money(whole[0].whole)} for its whole program.</>}</p>}</div>
   </div></section>
-  <section class="band soft"><div class="in"><h2>{L.length === 1 ? 'The school here' : 'Schools here'}</h2>{st.length > 1 && <p class="lead">This area covers parts of {list(st)}.</p>}<div class="gapd"><SchoolList list={L} showState={st.length > 1} /></div><PriceNote /></div></section>
+  <section class="band soft"><div class="in"><h2>{L.length === 1 ? 'The school here' : 'Schools here'}</h2>{st.length > 1 && <p class="lead">This area covers parts of {list(st)}.</p>}<div class="gapd"><SchoolList list={L} showState={st.length > 1} /></div><PriceNote />{showPrograms && <OnlinePrograms />}</div></section>
   <section class="band"><div class="in cols"><Ads place={m.name} /><div><h2>Look wider</h2><ul class="links-grid"><li><a href={`/schools/${s.slug}/`}><b>All of {s.name}</b><span>Every school, job growth and pay range</span></a></li><li><a href="/schools/online/"><b>Online schools</b><span>Schools that report a distance option</span></a></li>{others.slice(0, 4).map((o) => <li><a href={`/schools/${byId(o.state).slug}/${o.slug}/`}><b>{o.name}</b><span>Billers earn {money(o.biller)}</span></a></li>)}</ul></div></div></section>
   <div class="band soft"><div class="in narrow"><Faq items={faqs} /><Sources items={[{ t: 'U.S. Bureau of Labor Statistics, metro area wages, May 2025', u: 'https://www.bls.gov/oes/' }, { t: 'U.S. Department of Education, IPEDS, 2024–25', u: 'https://nces.ed.gov/ipeds/' }, ...(m.rpp ? [{ t: 'U.S. Bureau of Economic Analysis, metro price levels, 2025', u: 'https://fred.stlouisfed.org/series/RPPALL' + m.cbsa }] : [])]} /></div></div>
 </Base>
