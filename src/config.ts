@@ -40,4 +40,6 @@ export const esyoh = {
   stateWidgetOnCities: true,
   // The online programs list below the school list on /schools/online/ too (December 18, 2026).
   stateWidgetOnOnlinePage: true,
+  // The ZIP search callout in the hero of /schools/online/ too (December 18, 2026).
+  heroWidgetOnOnlinePage: true,
 };
