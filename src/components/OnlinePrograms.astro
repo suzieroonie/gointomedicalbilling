@@ -1,0 +1,32 @@
+---
+// Sponsored ESYOH table of online programs, shown below the school list on state pages.
+// ESYOH's code draws the table, so it needs a script. If an ad blocker stops it, people get a link to our own online list instead.
+import { esyoh } from '../config';
+---
+<section class="op" aria-labelledby="op-title">
+  <p class="tag"><b>Sponsored</b> Schools pay to be in these results.</p>
+  <h2 id="op-title">Online Medical Billing &amp; Coding Programs</h2>
+  <div class="esy_widget_container"><p class="fallback">The sponsored list didn't load. You can still <a href="/schools/online/">see online schools from government records</a>.</p></div>
+</section>
+<script is:inline defer data-cfasync="false" src="https://www.esyoh.com/clients/js/widget.js?ver=3.0.0" id="esyoh-widget-js"></script>
+<script is:inline data-cfasync="false" define:vars={{ domain: esyoh.domain, widget: esyoh.stateWidget }}>
+  document.addEventListener('DOMContentLoaded', () => {
+    const box = document.querySelector('.op .esy_widget_container');
+    if (!box) return;
+    if (!window.ESY) { box.closest('.op')?.classList.add('blocked'); return; }
+    // Marks the school links as paid for search engines.
+    new MutationObserver(() => {
+      for (const link of box.querySelectorAll('a[href^="http"]')) if (!link.rel.includes('sponsored')) link.rel = 'sponsored noopener';
+    }).observe(box, { childList: true, subtree: true });
+    window.ESY.Widget({ domain_id: domain, widget_style: 'table_listing', widget_id: widget, new_window: 'y' });
+  });
+</script>
+<style>
+  .op{margin-top:clamp(44px,6vw,72px);padding-top:clamp(32px,4vw,48px);border-top:1.5px solid var(--rule)}
+  .tag{font-size:15px;color:var(--ink-2)}.tag b{color:var(--ink);background:var(--gold);border-radius:6px;padding:2px 8px;margin-right:6px}
+  h2{margin-top:12px}
+  .esy_widget_container{margin-top:24px;min-height:12rem}
+  .fallback{visibility:hidden;animation:show 0s 4s forwards}
+  .blocked .esy_widget_container{min-height:0}.blocked .fallback{visibility:visible}
+  @keyframes show{to{visibility:visible}}
+</style>

@@ -24,4 +24,9 @@ export const esyoh = {
   showSample: !launched,
   pixelId: '',
   widgetId: '',
+  domain: 'gointomedicalbilling.com',
+  // Online programs table on state school pages. A test at Jill's request (December 18, 2026):
+  // Alabama only for now. Add state slugs here, or set to 'all', once she's happy with the look.
+  stateWidget: '940985',
+  stateWidgetPages: ['alabama'] as string[] | 'all',
 };

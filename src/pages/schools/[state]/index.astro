@@ -1,6 +1,6 @@
 ---
-import Base from '../../../layouts/Base.astro'; import Top from '../../../components/Top.astro'; import Ads from '../../../components/Ads.astro'; import Faq from '../../../components/Faq.astro'; import Sources from '../../../components/Sources.astro'; import SchoolList from '../../../components/SchoolList.astro'; import PayBars from '../../../components/PayBars.astro'; import PriceNote from '../../../components/PriceNote.astro';
-import { states, schools, metros, us, money, num, pct, gap, rank, byId, median, list } from '../../../lib/data'; import { site } from '../../../config';
+import Base from '../../../layouts/Base.astro'; import Top from '../../../components/Top.astro'; import Ads from '../../../components/Ads.astro'; import Faq from '../../../components/Faq.astro'; import Sources from '../../../components/Sources.astro'; import SchoolList from '../../../components/SchoolList.astro'; import PayBars from '../../../components/PayBars.astro'; import PriceNote from '../../../components/PriceNote.astro'; import OnlinePrograms from '../../../components/OnlinePrograms.astro';
+import { states, schools, metros, us, money, num, pct, gap, rank, byId, median, list } from '../../../lib/data'; import { site, esyoh } from '../../../config';
 export function getStaticPaths() { return states.map((s) => ({ params: { state: s.slug }, props: { s } })); }
 const { s } = Astro.props;
 const the = s.id === 'DC' ? 'Washington, D.C.' : s.name;
@@ -30,6 +30,7 @@ const faqs = [
 ];
 const src = [{ t: 'U.S. Department of Education, IPEDS completions and directory, 2024–25', u: 'https://nces.ed.gov/ipeds/' }, { t: 'U.S. Bureau of Labor Statistics, Occupational Employment and Wage Statistics, May 2025', u: 'https://www.bls.gov/oes/' }, { t: 'Projections Central, state job projections, 2024–2034', u: 'https://projectionscentral.org/longterm' }, { t: 'U.S. Bureau of Economic Analysis, regional price levels, 2025', u: 'https://fred.stlouisfed.org/release?rid=403' }];
 const url = `/schools/${s.slug}/`;
+const showPrograms = esyoh.stateWidgetPages === 'all' || esyoh.stateWidgetPages.includes(s.slug);
 const schema = [{ '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], ['Schools', '/schools/'], [s.name, url]].map(([name, u], i) => ({ '@type': 'ListItem', position: i + 1, name, item: site.url + u })) }, { '@type': 'ItemList', name: `Medical billing and coding schools in ${the}`, numberOfItems: L.length, itemListElement: L.slice(0, 25).map((x: any, i: number) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'CollegeOrUniversity', name: x.n, address: { '@type': 'PostalAddress', addressLocality: x.c, addressRegion: x.s }, ...(x.w ? { url: 'https://' + x.w } : {}) } })) }];
 ---
 <Base title={((t) => t.length > 50 ? t : t + ': Cost and Pay')(`Medical Billing and Coding Schools in ${(s.id === 'DC' ? 'Washington, D.C.' : s.name)}`)} description={`Compare ${L.length} medical billing and coding schools in ${the} by price and program, and see what billers and coders earn there.`} schema={schema}>
@@ -40,6 +41,7 @@ const schema = [{ '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], ['
     <h2>{own.length ? `Schools in ${the}` : 'Schools around Washington'}</h2>
     {own.length > 0 && <p class="lead">{list([bill.length && `${bill.length} taught billing`, code.length && `${code.length} taught coding`, hit.length && `${hit.length} taught health information, a broader records degree`].filter(Boolean) as string[])}. {top && `${top.n} had the most graduates, with ${num(top.g)}.`}</p>}
     <div class="gapd"><SchoolList list={L} showState={!own.length} /></div><PriceNote />
+    {showPrograms && <OnlinePrograms />}
   </div></section>
   <section class="band soft"><div class="in cols">
     <div class="txt"><h2>What you could pay in {the}</h2>
