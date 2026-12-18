@@ -47,4 +47,7 @@ export const esyoh = {
   zipOnPayPage: true,
   payListWidget: '940985',
   payListOn: true,
+  // A test at Jill's request (December 18, 2026): widget 865487, two results, at the bottom of the pay page only.
+  payBottomWidget: '865487',
+  payBottomOn: true,
 };
